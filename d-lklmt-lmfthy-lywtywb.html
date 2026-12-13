@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>General Anime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f3f4f6; --surface:#ffffff; --surface2:#eceef1; --line:#dde1e7;
+        --ink:#14171c; --muted:#5b6470; --faint:#8a94a1;
+        --red:#d92c1f; --red-ink:#b91f14; --red-soft:#fdecea;
+        --green:#178a4c; --green-soft:#e5f5ec;
+        --amber:#b97a0e; --amber-soft:#fdf3e0;
+        --blue:#1d5fd1; --blue-soft:#e8f0fd;
+        --track:#e4e7ec;
+        --shadow:0 1px 2px rgba(16,20,26,.06),0 8px 24px -12px rgba(16,20,26,.18);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1015; --surface:#161b23; --surface2:#1d232e; --line:#28303d;
+          --ink:#eef1f6; --muted:#9aa6b4; --faint:#6e7a89;
+          --red:#ff5147; --red-ink:#ff8a84; --red-soft:#331b19;
+          --green:#3ecf7f; --green-soft:#123324;
+          --amber:#f2b13c; --amber-soft:#33270e;
+          --blue:#6ea8ff; --blue-soft:#16283f;
+          --track:#262e3a;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.55);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+        font-size:16px; line-height:1.65;
+      }
+      h1,h2,h3{ font-family:"Cairo","IBM Plex Sans Arabic",sans-serif; line-height:1.35; margin:0; }
+      button{ font:inherit; cursor:pointer; }
+      .wrap{ max-width:1180px; margin:0 auto; padding:20px 16px 56px; }
+
+      /* ---------- Header ---------- */
+      .topbar{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+      .topbar h1{ font-size:clamp(24px,4.5vw,36px); font-weight:900; }
+      .topbar h1 .accent{ color:var(--red); }
+      .topbar p{ margin:4px 0 0; color:var(--muted); font-size:15px; max-width:56ch; }
+      .live-dot{ display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted);
+        background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 14px; min-height:36px; }
+      .live-dot i{ width:9px; height:9px; border-radius:50%; background:var(--faint); flex:none; }
+      .live-dot.on i{ background:var(--green); box-shadow:0 0 0 4px var(--green-soft); }
+      .live-dot.err i{ background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft); }
+
+      /* ---------- Panels ---------- */
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+      .search-panel{ padding:20px; }
+      label.flabel{ display:block; font-weight:700; font-size:14px; margin-bottom:8px; }
+      textarea{
+        width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+        color:var(--ink); font:inherit; font-size:17px; font-weight:600; padding:13px 15px; resize:vertical; min-height:64px;
+      }
+      textarea:focus{ outline:none; border-color:var(--red); }
+      .controls{ display:grid; grid-template-columns:1fr 1fr auto; gap:12px; margin-top:14px; align-items:end; }
+      select{
+        width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink);
+        font:inherit; font-weight:600; padding:10px 12px; min-height:48px;
+      }
+      select:focus{ outline:none; border-color:var(--red); }
+      .btn{
+        border:none; border-radius:12px; font-weight:800; font-family:"Cairo",sans-serif;
+        display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap;
+      }
+      .btn-main{ background:var(--red); color:#fff; font-size:17px; padding:12px 30px; min-height:52px; }
+      .btn-main:hover{ filter:brightness(1.07); }
+      .btn-main:disabled{ opacity:.55; cursor:wait; }
+      .btn-ghost{ background:var(--surface2); color:var(--ink); border:1px solid var(--line); padding:8px 16px; min-height:40px; font-size:14px; }
+      .btn-ghost:hover{ border-color:var(--faint); }
+      .examples{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .examples span{ font-size:13px; color:var(--muted); font-weight:600; }
+      .ex-chip{ background:var(--surface2); border:1px solid var(--line); color:var(--ink); border-radius:999px;
+        padding:6px 14px; font-size:13.5px; font-weight:600; min-height:36px; }
+      .ex-chip:hover{ border-color:var(--red); color:var(--red-ink); }
+
+      /* ---------- Sections ---------- */
+      section.block{ margin-top:26px; }
+      .block-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+      .block-head h2{ font-size:21px; font-weight:800; display:flex; align-items:center; gap:10px; }
+      .block-head h2 .num{ background:var(--red); color:#fff; width:30px; height:30px; border-radius:9px; flex:none;
+        display:inline-flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; }
+      .block-head .hint{ color:var(--muted); font-size:13.5px; }
+      .hidden{ display:none !important; }
+
+      /* autocomplete chips */
+      .sug-groups{ display:grid; gap:14px; }
+      .sug-group{ padding:16px 18px; }
+      .sug-group h3{ font-size:14px; color:var(--muted); font-weight:700; margin-bottom:10px; }
+      .sug-group h3 b{ color:var(--ink); }
+      .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+      .chip{ background:var(--blue-soft); color:var(--ink); border:1px solid transparent; border-radius:999px;
+        padding:7px 14px; font-size:14px; font-weight:600; min-height:38px; display:inline-flex; align-items:center; gap:7px; }
+      .chip:hover{ border-color:var(--blue); }
+      .chip svg{ flex:none; opacity:.65; }
+      .chip .add{ font-weight:900; color:var(--blue); }
+
+      /* keyword rows */
+      .kw-panel{ overflow:hidden; }
+      .kw-head,.kw-row{ display:grid; grid-template-columns:minmax(0,1fr) 118px 118px 118px 46px; gap:14px; align-items:center; padding:12px 18px; }
+      .kw-head{ background:var(--surface2); font-size:13px; font-weight:700; color:var(--muted); border-bottom:1px solid var(--line); }
+      .kw-row{ border-bottom:1px solid var(--line); }
+      .kw-row:last-child{ border-bottom:none; }
+      .kw-row:hover{ background:var(--surface2); }
+      .kw-name{ font-weight:700; font-size:15.5px; unicode-bidi:plaintext; text-align:right; overflow-wrap:anywhere; }
+      .kw-name .src{ display:inline-block; font-size:11.5px; font-weight:700; border-radius:6px; padding:1px 8px; margin-inline-start:8px; vertical-align:2px; }
+      .src-yt{ background:var(--red-soft); color:var(--red-ink); }
+      .src-gen{ background:var(--surface2); color:var(--muted); border:1px solid var(--line); }
+      .metric{ min-width:0; }
+      .metric .val{ font-weight:800; font-size:15px; font-variant-numeric:tabular-nums; display:flex; justify-content:space-between; align-items:baseline; }
+      .metric .val small{ font-size:11.5px; font-weight:700; }
+      .bar{ height:7px; border-radius:99px; background:var(--track); margin-top:5px; overflow:hidden; }
+      .bar i{ display:block; height:100%; border-radius:99px; }
+      .bar i.hi{ background:var(--green); } .bar i.md{ background:var(--amber); } .bar i.lo{ background:var(--red); }
+      .bar i.opp{ background:var(--blue); }
+      .copy-btn{ width:42px; height:42px; border-radius:11px; border:1px solid var(--line); background:var(--surface);
+        display:inline-flex; align-items:center; justify-content:center; color:var(--muted); }
+      .copy-btn:hover{ color:var(--red-ink); border-color:var(--red); }
+      .copy-btn.done{ color:var(--green); border-color:var(--green); }
+
+      /* two-col area */
+      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+      .card{ padding:20px; }
+      .score-flex{ display:flex; gap:18px; align-items:center; }
+      .ring-wrap{ position:relative; width:118px; height:118px; flex:none; }
+      .ring-wrap svg{ transform:rotate(-90deg); }
+      .ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+      .ring-center b{ font-family:"Cairo",sans-serif; font-size:32px; font-weight:900; line-height:1; }
+      .ring-center span{ font-size:12px; color:var(--muted); font-weight:700; }
+      .verdict{ font-family:"Cairo",sans-serif; font-weight:800; font-size:19px; }
+      .verdict-sub{ color:var(--muted); font-size:14px; margin-top:2px; }
+      ul.checks{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:9px; }
+      ul.checks li{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; }
+      ul.checks .ic{ width:24px; height:24px; border-radius:50%; flex:none; display:inline-flex; align-items:center; justify-content:center; margin-top:1px; }
+      .ic.ok{ background:var(--green-soft); color:var(--green); }
+      .ic.no{ background:var(--red-soft); color:var(--red-ink); }
+      ul.checks li small{ display:block; color:var(--muted); font-size:13px; }
+
+      /* title suggestions */
+      .title-sug{ display:grid; gap:10px; }
+      .tsug{ display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--bg); }
+      .tsug p{ margin:0; flex:1; font-weight:700; font-size:15.5px; unicode-bidi:plaintext; text-align:right; }
+      .tsug .sc{ flex:none; text-align:center; }
+      .tsug .sc b{ font-family:"Cairo",sans-serif; font-size:19px; font-weight:900; display:block; line-height:1.1; }
+      .tsug .sc span{ font-size:11px; color:var(--muted); font-weight:700; }
+      .sc-good{ color:var(--green); } .sc-mid{ color:var(--amber); } .sc-bad{ color:var(--red-ink); }
+
+      /* publish pack */
+      .pack{ display:grid; gap:18px; }
+      .pack-item h3{ font-size:15.5px; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .pack-item h3 .count{ font-size:12.5px; color:var(--muted); font-family:"IBM Plex Sans Arabic",sans-serif; font-weight:600; }
+      .codebox{ background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 15px;
+        font-size:14.5px; line-height:1.9; unicode-bidi:plaintext; text-align:right; overflow-wrap:anywhere; white-space:pre-wrap; }
+      .codebox.ltr{ direction:ltr; text-align:left; }
+      .pack-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+      .note{ font-size:13px; color:var(--muted); margin-top:14px; }
+      .note b{ color:var(--ink); }
+
+      /* toast */
+      #toast{ position:fixed; bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        inset-inline-start:50%; transform:translateX(50%) translateY(20px); background:var(--ink); color:var(--bg);
+        padding:11px 22px; border-radius:999px; font-weight:700; font-size:14.5px; opacity:0; pointer-events:none;
+        transition:opacity .25s, transform .25s; z-index:50; box-shadow:var(--shadow); }
+      #toast.show{ opacity:1; transform:translateX(50%) translateY(0); }
+      [dir="rtl"] #toast{ transform:translateX(50%) translateY(20px); }
+      [dir="rtl"] #toast.show{ transform:translateX(50%) translateY(0); }
+
+      .spinner{ width:18px; height:18px; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff;
+        animation:spin .7s linear infinite; display:none; }
+      .btn-main.loading .spinner{ display:block; }
+      @keyframes spin{ to{ transform:rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce){ .spinner{ animation:none; } #toast{ transition:none; } }
+
+      /* ---------- Channels ---------- */
+      .ch-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+      .ch-card{ padding:18px 20px; }
+      .ch-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+      .ch-head h3{ font-size:18px; font-weight:800; }
+      .ch-head .handle{ color:var(--muted); font-size:13.5px; font-weight:600; direction:ltr; unicode-bidi:embed; }
+      .ch-head a{ color:var(--blue); text-decoration:none; font-weight:700; font-size:13.5px; }
+      .ch-head a:hover{ text-decoration:underline; }
+      .ch-status{ font-size:12.5px; font-weight:700; border-radius:999px; padding:4px 12px; min-height:30px; display:inline-flex; align-items:center; }
+      .ch-status.live{ background:var(--green-soft); color:var(--green); }
+      .ch-status.snap{ background:var(--amber-soft); color:var(--amber); }
+      .ch-top{ list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px; }
+      .ch-top li{ display:flex; gap:10px; align-items:baseline; font-size:14px; }
+      .ch-top .rank{ font-family:"Cairo",sans-serif; font-weight:900; color:var(--red); flex:none; width:20px; }
+      .ch-top a{ color:var(--ink); text-decoration:none; font-weight:600; flex:1; unicode-bidi:plaintext; text-align:right; }
+      .ch-top a:hover{ color:var(--red-ink); }
+      .ch-top .views{ flex:none; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; white-space:nowrap; }
+      .ch-words{ margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; }
+      .ch-words h4{ margin:0 0 8px; font-size:13.5px; color:var(--muted); font-weight:700; }
+      .ww-chip{ background:var(--red-soft); color:var(--red-ink); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:700; display:inline-block; margin:0 0 6px 6px; }
+      .insights{ margin-top:20px; padding:18px 20px; }
+      .insights h3{ font-size:16.5px; font-weight:800; margin-bottom:10px; }
+      .insights ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+      .insights li{ display:flex; gap:10px; font-size:14.5px; align-items:flex-start; }
+      .insights li::before{ content:"◆"; color:var(--red); font-size:11px; margin-top:5px; flex:none; }
+      .insights b{ font-variant-numeric:tabular-nums; }
+      .src-ch{ background:var(--green-soft); color:var(--green); }
+      .ch-input-row{ display:grid; grid-template-columns:1fr auto; gap:12px; align-items:stretch; }
+      .ch-input-row input{ border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink);
+        font:inherit; font-size:15.5px; font-weight:600; padding:12px 15px; min-height:52px; width:100%; direction:ltr; text-align:left; }
+      .ch-input-row input:focus{ outline:none; border-color:var(--red); }
+      .ch-input-row .btn-main{ min-height:52px; }
+      #chBtn.loading .spinner{ display:block; }
+      #chBtn:disabled{ opacity:.55; cursor:wait; }
+      .active-bar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+      .active-bar .lbl{ font-size:13.5px; font-weight:700; color:var(--muted); }
+      .act-chip{ background:var(--surface); border:1.5px solid var(--line); color:var(--ink); border-radius:999px;
+        padding:7px 16px; font-size:13.5px; font-weight:700; min-height:38px; }
+      .act-chip.on{ background:var(--red); border-color:var(--red); color:#fff; }
+      .ch-card.active{ border-color:var(--red); box-shadow:0 0 0 1.5px var(--red), var(--shadow); }
+      .ch-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+      .ch-actions .btn-ghost{ min-height:38px; font-size:13px; padding:6px 14px; }
+      @media (max-width:820px){ .ch-input-row{ grid-template-columns:1fr; } .ch-grid{ grid-template-columns:1fr; } }
+      /* competitor / test / trend / saved */
+      .gap-list{ list-style:none; margin:12px 0 0; padding:0; display:grid; gap:9px; }
+      .gap-list li{ display:flex; gap:10px; align-items:baseline; font-size:14.5px; background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:10px 14px; }
+      .gap-list .gw{ font-weight:800; color:var(--red-ink); }
+      .gap-list .gv{ margin-inline-start:auto; font-weight:800; color:var(--muted); font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+      .test-inputs{ display:grid; gap:10px; }
+      .test-in{ border:1.5px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); font:inherit; font-weight:600; font-size:15.5px; padding:11px 14px; min-height:50px; width:100%; }
+      .test-in:focus{ outline:none; border-color:var(--red); }
+      .test-row{ display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:13px 15px; background:var(--bg); margin-top:10px; }
+      .test-row.winner{ border-color:var(--green); box-shadow:0 0 0 1.5px var(--green); }
+      .test-row p{ margin:0; flex:1; font-weight:700; unicode-bidi:plaintext; text-align:right; }
+      .test-row small{ display:block; color:var(--muted); font-weight:600; margin-top:3px; }
+      .win-badge{ background:var(--green-soft); color:var(--green); font-weight:800; font-size:12px; border-radius:999px; padding:3px 11px; white-space:nowrap; }
+      .trend-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:820px){ .trend-grid{ grid-template-columns:1fr; } }
+      .trend-grid h3{ font-size:15px; font-weight:800; margin-bottom:10px; }
+      .topic-row{ display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:14.5px; }
+      .topic-row .tn{ flex:1; font-weight:700; unicode-bidi:plaintext; text-align:right; }
+      .topic-row .bar{ flex:0 0 110px; margin:0; }
+      .topic-row .tv{ font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; width:30px; }
+      .saved-row{ display:flex; gap:10px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:11px 14px; background:var(--bg); margin-top:10px; flex-wrap:wrap; }
+      .saved-row .st{ flex:1; min-width:180px; }
+      .saved-row .st b{ display:block; font-size:14.5px; unicode-bidi:plaintext; text-align:right; }
+      .saved-row .st span{ font-size:12.5px; color:var(--muted); font-weight:600; }
+
+      /* ---------- Viral AI ---------- */
+      .viral-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+      .viral-tab{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 18px; font-weight:800; font-family:"Cairo",sans-serif; min-height:42px; }
+      .viral-tab.on{ background:var(--red); border-color:var(--red); color:#fff; }
+      .viral-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:820px){ .viral-grid{ grid-template-columns:1fr; } }
+      .viral-card{ padding:18px; display:flex; flex-direction:column; gap:10px; }
+      .viral-card h3{ font-size:17px; font-weight:900; line-height:1.4; }
+      .viral-card .vmeta{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+      .vbadge{ font-size:12px; font-weight:800; border-radius:999px; padding:3px 11px; }
+      .vbadge.hot{ background:var(--red-soft); color:var(--red-ink); border:1px solid rgba(255,33,24,.35); }
+      .vbadge.lang{ background:var(--blue-soft); color:var(--blue); border:1px solid rgba(0,207,255,.3); }
+      .vbadge.fmt{ background:var(--surface2); color:var(--muted); border:1px solid var(--line); }
+      .viral-card p{ margin:0; font-size:14px; color:var(--muted); line-height:1.7; }
+      .viral-card .vtitle{ background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:11px 13px; font-weight:700; font-size:14.5px; unicode-bidi:plaintext; }
+      .viral-card .vtitle.en{ direction:ltr; text-align:left; }
+      .viral-card .vtitle.ar{ direction:rtl; text-align:right; }
+      .viral-card .vactions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+      .viral-formulas{ margin-top:18px; padding:18px 20px; }
+      .viral-formulas h3{ font-size:16px; font-weight:800; margin-bottom:10px; }
+      .formula-row{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14.5px; }
+      .formula-row:last-child{ border-bottom:none; }
+      .formula-row b{ flex:none; color:var(--red-ink); font-family:"Cairo",sans-serif; }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width:820px){
+        .grid2{ grid-template-columns:1fr; }
+        .controls{ grid-template-columns:1fr 1fr; }
+        .controls .btn-main{ grid-column:1 / -1; width:100%; }
+        .kw-head{ display:none; }
+        .kw-row{ grid-template-columns:repeat(3,1fr) 46px; grid-template-areas:"name name name name" "m1 m2 m3 copy"; row-gap:10px; }
+        .kw-name{ grid-area:name; }
+        .kw-row .metric:nth-child(2){ grid-area:m1; } .kw-row .metric:nth-child(3){ grid-area:m2; } .kw-row .metric:nth-child(4){ grid-area:m3; }
+        .kw-row .copy-btn{ grid-area:copy; align-self:end; }
+        .metric .val{ flex-direction:column; align-items:flex-start; gap:0; }
+        .score-flex{ flex-direction:column; text-align:center; }
+      }
+    </style>
+    <style id="anime-theme">
+      /* ===== General Anime — anime group / thumbnail energy theme (dark only) ===== */
+      :root{
+        color-scheme:dark;
+        --bg:#07070d; --surface:#141424; --surface2:#1d1d33; --line:#34345a;
+        --ink:#ffffff; --muted:#cfcfe2; --faint:#a3a3c2;
+        --red:#ff2118; --red-ink:#ff7a6e; --red-soft:#3d0a12;
+        --green:#00e676; --green-soft:#0a2e20;
+        --amber:#ffb300; --amber-soft:#3a2a00;
+        --blue:#00cfff; --blue-soft:#0a2a44;
+        --track:#262640;
+        --shadow:0 0 0 1px rgba(255,33,24,.14),0 14px 34px -10px rgba(0,0,0,.75);
+      }
+      html{ background:#05050a; }
+      body{
+        background-color:#05050a;
+        background-image:
+          radial-gradient(640px 320px at 12% -40px, rgba(255,0,48,.38), transparent 62%),
+          radial-gradient(720px 380px at 88% -20px, rgba(0,110,255,.34), transparent 62%),
+          radial-gradient(560px 480px at 50% 110%, rgba(124,0,255,.20), transparent 65%),
+          repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 2px, transparent 2px 14px);
+        background-attachment:fixed;
+        font-weight:600;
+      }
+      /* red / black frame around the whole page — the channel's signature border */
+      body::before{
+        content:""; position:fixed; inset:0; z-index:9990; pointer-events:none;
+        border:5px solid #d40000;
+        box-shadow:inset 0 0 0 2px #000, inset 0 0 0 4px rgba(255,210,0,.55), inset 0 0 46px rgba(255,0,0,.28);
+      }
+      @media (max-width:640px){ body::before{ border-width:3px; } }
+      .wrap{ position:relative; z-index:1; padding-top:22px; }
+      h1,h2,h3,.btn,.verdict,.kw-name,.ch-head h3{ font-family:"Cairo","IBM Plex Sans Arabic",sans-serif; }
+
+      /* ---------- Header / brand ---------- */
+      .topbar{
+        position:relative; overflow:hidden; align-items:center;
+        background:linear-gradient(120deg,#22000a 0%,#0d0d1e 52%,#00182e 100%);
+        border:3px solid var(--red); border-radius:18px;
+        padding:22px 24px; margin-bottom:20px;
+        box-shadow:0 0 26px rgba(255,0,0,.45), inset 0 0 34px rgba(0,0,0,.65);
+      }
+      .topbar::after{
+        content:""; position:absolute; top:0; bottom:0; inset-inline-end:-46px; width:130px;
+        background:repeating-linear-gradient(115deg, rgba(255,33,24,.55) 0 14px, transparent 14px 30px);
+        opacity:.5; pointer-events:none;
+      }
+      .brand-en{
+        font-family:"Cairo",sans-serif; font-weight:900; text-transform:uppercase;
+        font-size:clamp(36px,6.6vw,62px); line-height:.98; letter-spacing:.5px; color:#fff;
+        text-shadow:3px 3px 0 #b80000, -1px -1px 0 #000, 0 0 20px rgba(255,0,0,.65);
+      }
+      .brand-en .r{ color:#ff2118; text-shadow:3px 3px 0 #2b0000, 0 0 22px rgba(255,33,24,.9); }
+      .brand-en .bolt{ color:#ffd60a; text-shadow:0 0 16px rgba(255,214,10,.95), 2px 2px 0 #7a5200; font-size:.82em; }
+      .brand-ar{ font-family:"Cairo",sans-serif; font-weight:900; font-size:clamp(17px,2.6vw,22px); color:#ffd60a; margin-top:8px; text-shadow:1px 1px 0 #000, 0 0 12px rgba(255,214,10,.35); }
+      .topbar p{ color:#d8d8ea; font-weight:600; position:relative; z-index:1; }
+      .live-dot{ background:rgba(8,8,18,.85); border:1.5px solid var(--blue); color:#eaf7ff; box-shadow:0 0 14px rgba(0,207,255,.35); position:relative; z-index:1; font-family:"Cairo",sans-serif; font-weight:800; }
+
+      /* ---------- Panels: dark glass stat-panels ---------- */
+      .panel{
+        background:linear-gradient(180deg, rgba(30,30,54,.92), rgba(13,13,26,.95));
+        border:1.5px solid rgba(0,207,255,.38); border-top:3px solid var(--red);
+        border-radius:14px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+        box-shadow:0 0 18px rgba(0,207,255,.12), 0 16px 34px -12px rgba(0,0,0,.8);
+      }
+      .search-panel{ border-color:rgba(255,33,24,.55); border-top-color:var(--red); box-shadow:0 0 20px rgba(255,33,24,.16), 0 16px 34px -12px rgba(0,0,0,.8); }
+      textarea, select, .ch-input-row input, .test-in{
+        background:#0a0a17 !important; border-color:#3d3d68 !important; color:#fff !important;
+        box-shadow:inset 0 2px 10px rgba(0,0,0,.6);
+      }
+      textarea:focus, select:focus, .ch-input-row input:focus, .test-in:focus{
+        border-color:var(--blue) !important; box-shadow:0 0 0 2px rgba(0,207,255,.35), 0 0 16px rgba(0,207,255,.35);
+      }
+      label.flabel{ font-family:"Cairo",sans-serif; font-weight:900; color:#fff; }
+
+      /* ---------- Buttons ---------- */
+      .btn-main{
+        background:linear-gradient(180deg,#ff352b,#b80000); color:#fff;
+        border:2px solid #ff8a80; border-radius:10px;
+        box-shadow:0 0 18px rgba(255,33,24,.6), inset 0 1px 0 rgba(255,255,255,.4);
+        text-shadow:1px 1px 0 rgba(0,0,0,.55); font-weight:900;
+      }
+      .btn-main:hover{ filter:brightness(1.14); box-shadow:0 0 26px rgba(255,33,24,.85), inset 0 1px 0 rgba(255,255,255,.4); }
+      .btn-ghost{ background:rgba(10,10,24,.8); color:#fff; border:1.5px solid #4a4a78; font-weight:800; }
+      .btn-ghost:hover{ border-color:var(--blue); color:#aee9ff; box-shadow:0 0 12px rgba(0,207,255,.3); }
+      .ex-chip, .act-chip{ background:rgba(12,12,26,.85); border:1.5px solid #45456e; color:#f2f2ff; font-weight:800; }
+      .ex-chip:hover, .act-chip:hover{ border-color:var(--red); color:#ffb3ab; }
+      .act-chip.on{ background:linear-gradient(180deg,#ff352b,#b80000); border-color:#ff8a80; color:#fff; box-shadow:0 0 14px rgba(255,33,24,.55); }
+
+      /* ---------- Section titles ---------- */
+      .block-head h2{
+        color:#fff; font-weight:900; font-size:clamp(20px,3.4vw,25px);
+        text-shadow:2px 2px 0 rgba(184,0,0,.85), 0 0 14px rgba(255,0,0,.25);
+      }
+      .block-head h2 .num{
+        background:linear-gradient(180deg,#ff352b,#a80000); border:2px solid #ffd60a;
+        transform:skewX(-8deg); border-radius:8px;
+        box-shadow:0 0 14px rgba(255,33,24,.6);
+      }
+      .block-head .hint{ color:var(--muted); font-weight:600; }
+
+      /* ---------- Chips / keyword rows / bars ---------- */
+      .chip{ background:rgba(0,60,100,.55); border:1.5px solid rgba(0,207,255,.45); color:#eaf7ff; font-weight:700; }
+      .chip:hover{ border-color:var(--blue); box-shadow:0 0 10px rgba(0,207,255,.4); }
+      .chip .add{ color:#ffd60a; }
+      .kw-head{ background:#0d0d1e; color:#ffd60a; font-family:"Cairo",sans-serif; }
+      .kw-row{ border-bottom-color:#2c2c4e; }
+      .kw-row:hover{ background:rgba(255,33,24,.07); }
+      .kw-name{ font-weight:900; font-size:16.5px; color:#fff; }
+      .src-yt{ background:#4d0a12; color:#ff9d94; border:1px solid rgba(255,33,24,.5); }
+      .src-ch{ background:#0a2e20; color:#5cff9d; border:1px solid rgba(0,230,118,.4); }
+      .src-gen{ background:#1d1d33; color:var(--muted); }
+      .metric .val{ font-family:"Cairo",sans-serif; font-weight:900; font-size:17px; color:#fff; }
+      .bar{ background:#191930; border:1px solid #33335c; height:9px; }
+      .bar i.hi{ background:linear-gradient(90deg,#00cfff,#00e676); box-shadow:0 0 8px rgba(0,230,160,.7); }
+      .bar i.md{ background:linear-gradient(90deg,#ff9100,#ffd60a); box-shadow:0 0 8px rgba(255,180,0,.7); }
+      .bar i.lo{ background:linear-gradient(90deg,#b80000,#ff2118); box-shadow:0 0 8px rgba(255,33,24,.7); }
+      .bar i.opp{ background:linear-gradient(90deg,#2979ff,#00cfff); box-shadow:0 0 8px rgba(0,160,255,.7); }
+      .copy-btn{ background:#101024; border-color:#45456e; color:#cfcfe2; }
+      .copy-btn:hover{ color:#fff; border-color:var(--red); box-shadow:0 0 10px rgba(255,33,24,.45); }
+
+      /* ---------- Cards / misc components ---------- */
+      .tsug, .test-row, .saved-row, .gap-list li{ background:rgba(9,9,20,.75); border-color:#3a3a62; }
+      .test-row.winner{ border-color:var(--green); box-shadow:0 0 0 1.5px var(--green), 0 0 16px rgba(0,230,118,.35); }
+      .codebox{ background:#080814; border:1.5px solid #3a3a62; color:#f4f4ff; box-shadow:inset 0 2px 12px rgba(0,0,0,.65); }
+      .ch-card.active{ border-color:var(--red); box-shadow:0 0 0 1.5px var(--red), 0 0 20px rgba(255,33,24,.4); }
+      .ww-chip{ background:#4d0a12; color:#ff9d94; border:1px solid rgba(255,33,24,.45); }
+      .ring-center b{ color:#fff; text-shadow:2px 2px 0 rgba(184,0,0,.8); }
+      .verdict{ color:#fff; font-weight:900; }
+      #toast{ background:#b80000; color:#fff; border:2px solid #ff8a80; box-shadow:0 0 20px rgba(255,33,24,.6); font-family:"Cairo",sans-serif; font-weight:900; }
+      .note{ color:var(--muted); } .note b{ color:#ffd60a; }
+      .insights li::before{ color:#ffd60a; }
+      .ch-top .rank{ color:#ffd60a; text-shadow:0 0 8px rgba(255,214,10,.5); }
+      @media (max-width:640px){
+        .topbar{ padding:18px 16px; }
+        .wrap{ padding-inline:12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div>
+          <div class="brand-en" dir="ltr">GENERAL <span class="r">ANIME</span> <span class="bolt">⚡</span></div>
+          <div class="brand-ar">جنرال الأنمي — أداة الكلمات المفتاحية لليوتيوب</div>
+          <p>ادخل عنوان الفيديو، والأداة تجيب لك اقتراحات بحث يوتيوب الحقيقية، كلمات مفتاحية بدرجات بحث ومنافسة وفرصة، تحليل لقوة العنوان، وعناوين بديلة أقوى — باقة نشر كاملة جاهزة للنسخ. ودلوقتي كمان: قسم كامل لفيديوهات AI الفيروسية أجنبي وعربي بصيغ وعناوين جاهزة للتحليل.</p>
+        </div>
+        <div class="live-dot" id="liveDot"><i></i><span id="liveDotTxt">بحث يوتيوب المباشر: جاهز</span></div>
+      </header>
+
+      <div class="panel search-panel">
+        <label class="flabel" for="titleInput">عنوان الفيديو</label>
+        <textarea id="titleInput" rows="2" placeholder="مثال: حكاية جريد - لاعب فاشل بيلاقي كتاب أسطوري بيخليه يصنع قدرات خارقة | ملخص انمي">حكاية جريد - لاعب فاشل بيلاقي كتاب أسطوري بيخليه يصنع قدرات خارقة ويقلب موازين اللعبة | ملخص انمي</textarea>
+        <div class="controls">
+          <div>
+            <label class="flabel" for="catSel">نوع المحتوى</label>
+            <select id="catSel">
+              <option value="anime" selected>ملخص أنمي</option>
+              <option value="manhwa">ملخص مانهوا</option>
+              <option value="manhua">ملخص مانهوا صينية (مانهوا)</option>
+              <option value="cartoon">ملخص كرتون</option>
+              <option value="movie">ملخص أفلام ومسلسلات</option>
+              <option value="ai_ar">🤖 فيديوهات AI فيروسية — عربي</option>
+              <option value="ai_en">🤖 Viral AI Videos — أجنبي (English)</option>
+            </select>
+          </div>
+          <div>
+            <label class="flabel" for="typeSel">نوع الفيديو</label>
+            <select id="typeSel">
+              <option value="full" selected>فيديو طويل — قصة كاملة</option>
+              <option value="part">جزء من سلسلة أجزاء</option>
+              <option value="shorts">شورتس (Shorts)</option>
+            </select>
+          </div>
+          <button class="btn btn-main" id="analyzeBtn" type="button"><span class="spinner"></span><span>حلّل وابحث 🔍</span></button>
+        </div>
+        <div class="examples">
+          <span>جرّب مثال:</span>
+          <button class="ex-chip" type="button" data-ex="طالب منبوذ بيصحى جواه نظام سري بيخليه أقوى صياد وحوش في الأكاديمية | ملخص مانهوا" data-cat="manhwa">مانهوا — نظام سري</button>
+          <button class="ex-chip" type="button" data-ex="أضعف ساحر في المملكة بيكتشف كتاب محرم بيمنحه قدرة نسخ أي سحر يشوفه | ملخص انمي" data-cat="anime">أنمي — كتاب محرم</button>
+          <button class="ex-chip" type="button" data-ex="رجع بالزمن 10 سنين قبل ما يموت وقرر ينتقم من كل اللي خانوه | ملخص مانهوا كامل" data-cat="manhwa">مانهوا — عودة بالزمن</button>
+          <button class="ex-chip" type="button" data-ex="قطة صغيرة بتتكلم وبتعمل بودكاست وبتفضح صاحبها قدام الملايين | فيديو ذكاء اصطناعي" data-cat="ai_ar">AI عربي — قطة بتتكلم</button>
+          <button class="ex-chip" type="button" data-ex="I Asked AI What Happens If Ocean Disappears in 24 Hours — The Result Was Terrifying | Viral AI Video" data-cat="ai_en">AI Foreign — What If</button>
+        </div>
+      </div>
+
+      <!-- Viral AI Videos -->
+      <section class="block" id="viralSection">
+        <div class="block-head">
+          <h2>🤖 فيديوهات AI الفيروسية — أجنبي وعربي</h2>
+          <span class="hint">أقوى صيغ فيديوهات الذكاء الاصطناعي اللي بتجيب ملايين المشاهدات دلوقتي على يوتيوب وتيك توك — دوس «حلّل العنوان» على أي فكرة وهتتنقل لمحرك الكلمات المفتاحية فوق بعنوانها جاهز.</span>
+        </div>
+        <div class="viral-tabs" role="tablist" aria-label="فلترة فيديوهات AI">
+          <button type="button" class="viral-tab on" data-vfilter="all">الكل — أجنبي + عربي</button>
+          <button type="button" class="viral-tab" data-vfilter="en">🌍 أجنبي (English)</button>
+          <button type="button" class="viral-tab" data-vfilter="ar">🇪🇬 عربي</button>
+        </div>
+        <div class="viral-grid" id="viralGrid"></div>
+
+        <div class="panel viral-formulas">
+          <h3>⚡ معادلات عناوين فيروسية مجرّبة — AI</h3>
+          <div class="formula-row"><b>أجنبي 1</b><span dir="ltr" style="unicode-bidi:plaintext">I Asked AI to [Impossible Task] — Nobody Expected This Result</span></div>
+          <div class="formula-row"><b>أجنبي 2</b><span dir="ltr" style="unicode-bidi:plaintext">What If [Extreme Scenario] Happened in 24 Hours? (AI Simulation)</span></div>
+          <div class="formula-row"><b>أجنبي 3</b><span dir="ltr" style="unicode-bidi:plaintext">[Cute Animal] Starts Talking and Exposes Everyone — AI Story</span></div>
+          <div class="formula-row"><b>عربي 1</b><span>طلبت من الذكاء الاصطناعي يعمل [حاجة مستحيلة] — النتيجة صدمت الكل 😱</span></div>
+          <div class="formula-row"><b>عربي 2</b><span>إيه اللي هيحصل لو [سيناريو متطرف] حصل في 24 ساعة؟ محاكاة AI مرعبة</span></div>
+          <div class="formula-row"><b>عربي 3</b><span>[حيوان كيوت] بقى يتكلم وفضح كل اللي حواليه — قصة ذكاء اصطناعي كاملة</span></div>
+          <p class="note" style="margin-top:12px">القاعدة واحدة في العربي والأجنبي: <b>فضول + رقم أو وقت محدد + نتيجة غير متوقعة</b> في أول 6 كلمات. فيديوهات الـ AI بتكسب بالهوك البصري في أول ثانيتين أكتر من اسم الأداة — متبدأش العنوان بـ «باستخدام Veo / Runway»، ابدأ بالنتيجة.</p>
+        </div>
+      </section>
+
+      <!-- Channels -->
+      <section class="block" id="channelSection">
+        <div class="block-head">
+          <h2>📺 تحليل أي قناة يوتيوب</h2>
+          <span class="hint">الصق رابط قناة أو الـ handle (@...) أو معرّف القناة (UC...) — الأداة تقرأ عناوين أحدث فيديوهاتها ومشاهداتها العامة، وتستخرج الكلمات والأنماط اللي جابت مشاهدات، وتستخدمها في الاقتراحات. من غير مفتاح API ومن غير تسجيل دخول.</span>
+        </div>
+        <div class="panel search-panel" style="margin-bottom:18px">
+          <label class="flabel" for="chInput">رابط القناة أو الـ handle أو المعرّف</label>
+          <div class="ch-input-row">
+            <input type="text" id="chInput" placeholder="مثال: https://www.youtube.com/@ChannelName أو @ChannelName أو معرّف القناة (UC...)" />
+            <button class="btn btn-main" id="chBtn" type="button"><span class="spinner"></span><span>حلّل القناة</span></button>
+          </div>
+          <p class="note" id="chMsg" style="margin-top:10px"></p>
+        </div>
+        <div class="active-bar" id="activeBar"></div>
+        <div class="ch-grid" id="chGrid"></div>
+        <div class="panel insights hidden" id="insightsPanel">
+          <h3 id="insightsTitle">أنماط بتكسب (من الأرقام الفعلية)</h3>
+          <ul id="insightsList"></ul>
+        </div>
+        <div class="panel search-panel" style="margin-top:18px">
+          <label class="flabel" for="compInput">⚔️ مقارنة منافس — الصق رابط قناة المنافس أو الـ handle أو المعرّف</label>
+          <div class="ch-input-row">
+            <input type="text" id="compInput" placeholder="مثال: @CompetitorChannel أو رابط القناة" />
+            <button class="btn btn-main" id="compBtn" type="button"><span class="spinner"></span><span>قارن</span></button>
+          </div>
+          <p class="note" id="compMsg" style="margin-top:10px"></p>
+          <div id="compResult"></div>
+        </div>
+      </section>
+
+      <!-- Live YouTube suggestions -->
+      <section class="block hidden" id="sugSection">
+        <div class="block-head">
+          <h2><span class="num">1</span> اقتراحات بحث يوتيوب الحقيقية</h2>
+          <span class="hint" id="sugHint">دي عبارات بيكتبها الناس فعلًا في بحث يوتيوب — دوس على أي عبارة تنسخها.</span>
+        </div>
+        <div class="sug-groups" id="sugGroups"></div>
+      </section>
+
+      <!-- Keywords -->
+      <section class="block hidden" id="kwSection">
+        <div class="block-head">
+          <h2><span class="num">2</span> الكلمات المفتاحية الأقوى</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label for="sortSel" style="font-size:13.5px;font-weight:700;color:var(--muted)">رتّب حسب:</label>
+            <select id="sortSel" style="width:auto;min-height:42px;padding:6px 12px">
+              <option value="opp" selected>الفرصة الأعلى</option>
+              <option value="demand">حجم البحث الأعلى</option>
+              <option value="comp">المنافسة الأقل</option>
+            </select>
+            <button class="btn btn-ghost" id="copyTopKw" type="button">نسخ أفضل 10</button>
+          </div>
+        </div>
+        <div class="panel kw-panel">
+          <div class="kw-head"><div>الكلمة المفتاحية</div><div>مؤشر البحث</div><div>المنافسة</div><div>الفرصة</div><div></div></div>
+          <div id="kwRows"></div>
+        </div>
+        <p class="note">مؤشر البحث والمنافسة <b>تقديرات نسبية (0–100)</b> محسوبة من إشارات حقيقية: ظهور العبارة في اقتراحات بحث يوتيوب وترتيبها فيها وقت التحليل، مضروبة في أنماط الطلب المعروفة في مجال ملخصات الأنمي والمانهوا. «الفرصة» = بحث عالي × منافسة قليلة، وهي اللي ترتّب عليها شغلك.</p>
+      </section>
+
+      <!-- Title analysis + suggestions -->
+      <div class="grid2 hidden" id="titleArea">
+        <section class="block" style="margin-top:0">
+          <div class="block-head"><h2><span class="num">3</span> تحليل عنوانك الحالي</h2></div>
+          <div class="panel card">
+            <div class="score-flex">
+              <div class="ring-wrap">
+                <svg width="118" height="118" viewBox="0 0 118 118">
+                  <circle cx="59" cy="59" r="50" fill="none" stroke="var(--track)" stroke-width="11"/>
+                  <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+                </svg>
+                <div class="ring-center"><b id="scoreNum">0</b><span>من 100</span></div>
+              </div>
+              <div>
+                <div class="verdict" id="scoreVerdict">—</div>
+                <div class="verdict-sub" id="scoreSub">—</div>
+              </div>
+            </div>
+            <ul class="checks" id="checksList"></ul>
+          </div>
+        </section>
+
+        <section class="block" style="margin-top:0">
+          <div class="block-head"><h2><span class="num">4</span> عناوين أقوى — هوك أولًا</h2></div>
+          <div class="panel card">
+            <div class="title-sug" id="titleSugs"></div>
+            <p class="note">القاعدة المطبقة: <b>الهوك في الأول</b>، واسم العمل المشهور يفضل موجود لأنه بيجيب بحث — بس بعد الهوك مش قبله. الدرجة جنب كل عنوان محسوبة بنفس مقياس التحليل.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Title A/B test -->
+      <section class="block hidden" id="testSection">
+        <div class="block-head">
+          <h2><span class="num">5</span> اختبار العناوين — أنهي أقوى؟</h2>
+          <span class="hint">حط عنوانين أو تلاتة بدائل لنفس الفيديو، والأداة ترتّبهم وتقولك السبب.</span>
+        </div>
+        <div class="panel card">
+          <div class="test-inputs">
+            <input type="text" class="test-in" placeholder="العنوان البديل الأول" />
+            <input type="text" class="test-in" placeholder="العنوان البديل الثاني" />
+            <input type="text" class="test-in" placeholder="العنوان البديل الثالث (اختياري)" />
+          </div>
+          <div style="margin-top:12px"><button class="btn btn-main" id="testBtn" type="button" style="min-height:48px;padding:10px 26px;font-size:15.5px">اختبر العناوين</button></div>
+          <div id="testResult" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- Publish pack -->
+      <section class="block hidden" id="packSection">
+        <div class="block-head">
+          <h2><span class="num">6</span> باقة النشر الجاهزة</h2>
+          <button class="btn btn-ghost" id="downloadPack" type="button">⬇ تحميل الباقة كاملة (.txt)</button>
+        </div>
+        <div class="panel card pack">
+          <div class="pack-item">
+            <h3>أفضل عنوان مقترح <span class="count">— انسخه لو عجبك</span></h3>
+            <div class="codebox" id="packTitle"></div>
+            <div class="pack-actions"><button class="btn btn-ghost" type="button" data-copy="packTitle">نسخ العنوان</button></div>
+          </div>
+          <div class="pack-item">
+            <h3>كلمات الوصف <span class="count">— 10 عبارات طويلة الذيل لأول سطور الوصف</span></h3>
+            <div class="codebox" id="packDesc"></div>
+            <div class="pack-actions"><button class="btn btn-ghost" type="button" data-copy="packDesc">نسخ كلمات الوصف</button></div>
+          </div>
+          <div class="pack-item">
+            <h3>التاجات <span class="count" id="tagCount"></span></h3>
+            <div class="codebox" id="packTags"></div>
+            <div class="pack-actions"><button class="btn btn-ghost" type="button" data-copy="packTags">نسخ التاجات</button></div>
+          </div>
+          <div class="pack-item">
+            <h3>الهاشتاجات <span class="count">— أول 3 بيظهروا فوق العنوان</span></h3>
+            <div class="codebox" id="packHash"></div>
+            <div class="pack-actions"><button class="btn btn-ghost" type="button" data-copy="packHash">نسخ الهاشتاجات</button></div>
+          </div>
+          <div class="pack-item">
+            <h3>📝 وصف كامل جاهز للنشر <span class="count">— مولّد من العنوان والكلمات</span></h3>
+            <div class="pack-actions" style="margin:0 0 10px">
+              <button class="btn btn-ghost" id="genDescBtn" type="button">توليد الوصف الكامل</button>
+              <button class="btn btn-ghost" id="savePackBtn" type="button">💾 حفظ الباقة دي في القوائم</button>
+            </div>
+            <div class="codebox hidden" id="packFullDesc"></div>
+            <div class="pack-actions hidden" id="descActions">
+              <button class="btn btn-ghost" type="button" data-copy="packFullDesc">نسخ الوصف الكامل</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trend radar -->
+      <section class="block" id="trendSection">
+        <div class="block-head">
+          <h2><span class="num">7</span> رادار الترند — مواضيع عليها طلب دلوقتي</h2>
+          <button class="btn btn-ghost" id="trendBtn" type="button">🔄 تحديث الرادار</button>
+        </div>
+        <div class="panel card">
+          <div id="trendBody"><p class="note" style="margin:0">جارٍ تجهيز الرادار…</p></div>
+        </div>
+      </section>
+
+      <!-- Saved packs -->
+      <section class="block" id="savedSection">
+        <div class="block-head">
+          <h2><span class="num">8</span> قوائم الكلمات المحفوظة</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="exportSaved" type="button">⬇ تصدير الكل (JSON)</button>
+            <label class="btn btn-ghost" for="importSaved" style="cursor:pointer">⬆ استيراد ملف</label>
+            <input type="file" id="importSaved" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+        <div class="panel card">
+          <div id="savedList"><p class="note" style="margin:0">مفيش قوائم محفوظة لسه — حلّل أي عنوان واحفظ باقته من قسم «باقة النشر».</p></div>
+          <p class="note">القوائم المحفوظة بتفضل هنا طول ما الصفحة مفتوحة. عشان ترجعلها في أي وقت وعلى أي جهاز: صدّرها ملف JSON واحتفظ بيه، واستورده لما تحتاجه.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= Data ================= */
+var CATS = {
+  anime:  { core:"ملخص انمي",  noun:"انمي",  hash:"#ملخص_انمي",
+    patterns:[["ملخص انمي",96],["ملخص انمي كامل",93],["انمي كامل",84],["ملخص انمي كامل بالعربي",68],["انمي مترجم كامل",62],["ملخص انمي جديد",66],["انمي قصة كاملة",72]] },
+  manhwa: { core:"ملخص مانهوا", noun:"مانهوا", hash:"#ملخص_مانهوا",
+    patterns:[["ملخص مانهوا",92],["ملخص مانهوا كامل",90],["مانهوا كاملة",76],["ملخص مانهوا كامل بالعربي",64],["قصة مانهوا كاملة",74],["ملخص مانهوا جديد",63],["مانهوا مترجمة كاملة",60]] },
+  manhua: { core:"ملخص مانهوا", noun:"مانهوا", hash:"#ملخص_مانهوا",
+    patterns:[["ملخص مانهوا",88],["ملخص مانهوا كامل",85],["ملخص مانهوا صينية",66],["مانهوا صينية كاملة",61],["قصة مانهوا كاملة",70],["ملخص مانهوا كامل بالعربي",60]] },
+  cartoon:{ core:"ملخص كرتون", noun:"كرتون", hash:"#ملخص_كرتون",
+    patterns:[["ملخص كرتون",82],["كرتون كامل",74],["ملخص كرتون كامل",78],["كرتون مترجم كامل",64],["قصة كرتون كاملة",66],["ملخص كرتون جديد",55]] },
+  movie:  { core:"ملخص فيلم",  noun:"فيلم",  hash:"#ملخص_افلام",
+    patterns:[["ملخص فيلم",90],["ملخص فيلم كامل",84],["ملخص افلام",80],["ملخص مسلسل كامل",72],["قصة فيلم كاملة",70],["ملخص فيلم اجنبي",66]] },
+  ai_ar:  { core:"فيديو ذكاء اصطناعي", noun:"ذكاء اصطناعي", hash:"#ذكاء_اصطناعي",
+    patterns:[["فيديو ذكاء اصطناعي",92],["فيديوهات ai",90],["فيديو ai فيروسي",88],["قصة ذكاء اصطناعي",86],["حيوانات تتكلم ذكاء اصطناعي",84],["فيديو ai مضحك",82],["ذكاء اصطناعي فيديو كامل",78],["ai فيديو عربي",76]] },
+  ai_en:  { core:"ai video", noun:"ai", hash:"#AIvideo",
+    patterns:[["viral ai video",96],["ai video viral",94],["ai generated video",88],["ai animal video",90],["ai baby podcast",92],["ai asmr video",85],["ai what if video",84],["ai story video",82]] }
+};
+var POWER = ["أسطوري","الأسطوري","الأقوى","اقوى","أقوى","أضعف","اضعف","سرّي","سري","مخفي","محرم","ممنوع","ملعون","خارقة","خارق","لانهائي","اللانهائي","نظام","قدرات","قدرة","وحوش","سحر","تنين","شيطان","ملك","إمبراطور","امبراطور","أسطورة","مستحيل","ممنوعة","قاتل","دموي","مرعب","صادم","جنوني","فيروسي","viral","shocking","terrifying","insane","ذكاء اصطناعي","ai","انفجر","تحول","فضح"];
+var ROLES = ["لاعب","طالب","صياد","محارب","ساحر","فارس","قاتل","تلميذ","خادم","أمير","ملك","بطل","منبوذ","فاشل","عبقري","محتال","لص","طبيب","جندي","زعيم","وحش","تنين"];
+var HOOK_VERBS = ["بيلاقي","يلاقي","بيكتشف","يكتشف","بيصحى","يصحى","بيحصل","بيخليه","يخليه","بيصنع","يصنع","بيقلب","يقلب","رجع","عاد","اتولد","استيقظ","امتلك","حصل على","ورث","سرق","فتح","كسر","هزم","قتل"];
+
+/* ================= Helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+}
+function copyText(txt, btn){
+  function done(){ if(btn){ btn.classList.add("done"); setTimeout(function(){ btn.classList.remove("done"); }, 1400); } toast("اتنسخ ✅"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("النسخ التلقائي مش متاح — حدّد النص وانسخه يدويًا"); }
+    document.body.removeChild(ta);
+  }
+}
+function levelLabel(v){ return v>=80 ? "مرتفع جدًا" : v>=62 ? "مرتفع" : v>=45 ? "متوسط" : v>=30 ? "نامي" : "منخفض"; }
+function compLabel(v){ return v>=75 ? "شرسة" : v>=55 ? "عالية" : v>=38 ? "متوسطة" : "منخفضة"; }
+function barClass(v, invert){ var x = invert ? 100-v : v; return x>=62 ? "hi" : x>=42 ? "md" : "lo"; }
+function hashStr(s){ var h=0; for (var i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; } return Math.abs(h); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+/* ================= Title parsing ================= */
+function parseTitle(raw, catKey){
+  var cat = CATS[catKey];
+  var t = raw.replace(/\s+/g," ").trim();
+  var latin = (t.match(/[A-Za-z][A-Za-z0-9 ]{1,30}/g) || []).map(function(s){ return s.trim(); }).filter(function(s){ return s.length>2; });
+  /* split by separators */
+  var parts = t.split(/\s*[-|–—]\s*/).filter(Boolean);
+  var name = "", hook = t;
+  if (parts.length >= 2){
+    /* last part is often "| ملخص انمي" */
+    var last = parts[parts.length-1];
+    if (/ملخص|كامل/.test(last) && parts.length>=2){ parts.pop(); }
+    if (parts.length >= 2){
+      if (parts[0].split(" ").length <= 4){ name = parts[0]; hook = parts.slice(1).join(" - "); }
+      else hook = parts.join(" - ");
+    } else hook = parts[0];
+  }
+  hook = hook.replace(/ملخص\s+(انمي|مانهوا|كرتون|فيلم|مسلسل).*/,"").trim();
+  var numbers = (t.match(/\d+/g) || []);
+  var numPhrase = "";
+  var nm = t.match(/(لفل|level|مستوى|LV\.?)\s*(\d+)/i);
+  if (nm) numPhrase = "لفل " + nm[2];
+  else if (numbers.length) numPhrase = numbers[0];
+  var powers = POWER.filter(function(w){ return t.indexOf(w) > -1; });
+  var roles = ROLES.filter(function(w){ return new RegExp("(^|\\s)"+w+"(\\s|$)").test(t); });
+  var hasCore = t.toLowerCase().indexOf(cat.core.toLowerCase()) > -1 || t.toLowerCase().indexOf(cat.noun.toLowerCase()) > -1;
+  var emojis = (t.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).length;
+  return { raw:t, name:name, hook:hook, latin:latin, numbers:numbers, numPhrase:numPhrase,
+           powers:powers, roles:roles, hasCore:hasCore, emojis:emojis, cat:cat };
+}
+
+/* ================= Title scoring ================= */
+function scoreTitle(t, parsed){
+  var checks = [], score = 0;
+  var len = t.length;
+  var lenOk = len >= 35 && len <= 78;
+  checks.push({ ok:lenOk, w:18, label:"طول العنوان " + len + " حرف",
+    tip: lenOk ? "في النطاق المثالي (35–78) — بيظهر كامل في نتائج البحث." : (len<35 ? "قصير — زوّد تفصيلة من الهوك أو كلمة بحث." : "طويل — يوتيوب هيقصّه في النتائج، اختصر الحشو.") });
+  if (lenOk) score += 18; else score += (len>=25 && len<=95) ? 9 : 3;
+
+  var startsWithName = parsed.name && t.indexOf(parsed.name) === 0;
+  var nameKnown = parsed.name.length>0;
+  checks.push({ ok:!startsWithName, w:20, label: startsWithName ? "العنوان بيبدأ باسم العمل" : "الهوك في أول العنوان",
+    tip: startsWithName ? "الاسم في الأول بيضيّع أول نظرة — ابدأ بالهوك وحط الاسم بعدين، إلا لو الاسم نفسه ترند." : "تمام — أول كلمات هي الهوك، ودي اللي بتوقف السكرول." });
+  if (!startsWithName) score += 20; else score += 5;
+
+  var hasNum = parsed.numbers.length>0;
+  checks.push({ ok:hasNum, w:16, label: hasNum ? "فيه رقم (" + parsed.numbers.join("، ") + ")" : "مفيش أي رقم",
+    tip: hasNum ? "الأرقام (لفل، عدد سنين، ترتيب) بترفع النقر بشكل واضح." : "لو القصة فيها رقم (لفل 999، رجع 10 سنين) حطّه — الرقم من أقوى عناصر النقر." });
+  if (hasNum) score += 16;
+
+  var pw = parsed.powers.length;
+  checks.push({ ok:pw>=1, w:18, label: pw ? "كلمات قوة: " + parsed.powers.slice(0,3).join("، ") : "مفيش كلمات قوة",
+    tip: pw ? "كلمات زي أسطوري/الأقوى/نظام بتولّع الفضول." : "زوّد كلمة قوة حقيقية من القصة: أسطوري، الأقوى، نظام، سرّي، محرم…" });
+  if (pw>=2) score += 18; else if (pw===1) score += 12;
+
+  checks.push({ ok:parsed.hasCore, w:16, label: parsed.hasCore ? "فيه كلمة البحث الأساسية («" + parsed.cat.core + "»)" : "ناقص كلمة البحث الأساسية",
+    tip: parsed.hasCore ? "دي العبارة اللي الجمهور بيدوّر بيها — وجودها بيربطك بالبحث والاقتراحات." : "ضيف «" + parsed.cat.core + "» في آخر العنوان — من غيرها بتخسر بحث النوع كله." });
+  if (parsed.hasCore) score += 16;
+
+  var emOk = parsed.emojis>=1 && parsed.emojis<=3;
+  checks.push({ ok:emOk, w:12, label: parsed.emojis ? parsed.emojis + " إيموجي" : "مفيش إيموجي",
+    tip: emOk ? "عدد مناسب — بيشد العين من غير ما يبان سبام." : (parsed.emojis>3 ? "كتير — قلّلهم لـ 1 أو 2 بس." : "إيموجي واحد أو اتنين (😱🔥) في الآخر بيزوّدوا الوقوف على الصورة والعنوان.") });
+  if (emOk) score += 12; else if (parsed.emojis>3) score += 4;
+
+  return { score: clamp(Math.round(score), 2, 99), checks: checks };
+}
+
+/* ================= YouTube autocomplete (JSONP) ================= */
+function fetchSuggest(q){
+  return new Promise(function(resolve){
+    var cb = "__sug" + Math.random().toString(36).slice(2,9);
+    var s = document.createElement("script");
+    var done = false;
+    var timer = setTimeout(function(){ finish(null); }, 6500);
+    function finish(val){ if (done) return; done = true; clearTimeout(timer); try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if (s.parentNode) s.parentNode.removeChild(s); resolve(val); }
+    window[cb] = function(data){
+      var out = [];
+      try {
+        var arr = (data && data[1]) || [];
+        for (var i=0;i<arr.length;i++){ var it = arr[i]; out.push(typeof it === "string" ? it : (it && it[0]) || ""); }
+      } catch(e){}
+      finish(out.filter(Boolean));
+    };
+    s.onerror = function(){ finish(null); };
+    var hl = /[A-Za-z]{3}/.test(q) && !/[\u0600-\u06FF]/.test(q) ? "en" : "ar";
+    s.src = "https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=" + hl + "&q=" + encodeURIComponent(q) + "&callback=" + cb;
+    document.head.appendChild(s);
+  });
+}
+function buildSeeds(parsed, catKey){
+  var cat = CATS[catKey], seeds = [], seen = {};
+  function add(q){ q = (q||"").replace(/\s+/g," ").trim(); if (q.length>=3 && !seen[q]){ seen[q]=1; seeds.push(q); } }
+  add(cat.core);
+  if (parsed.name) add(parsed.name);
+  if (parsed.name) add(cat.core + " " + parsed.name);
+  if (parsed.powers.length) add(cat.core + " " + parsed.powers[0]);
+  if (parsed.numPhrase) add(cat.core + " " + parsed.numPhrase);
+  if (parsed.roles.length) add(cat.core + " " + parsed.roles[0]);
+  var hw = parsed.hook.split(" ").slice(0,4).join(" ");
+  if (hw && hw !== cat.core) add(hw);
+  return seeds.slice(0,6);
+}
+
+/* ================= Keyword engine ================= */
+function buildKeywords(parsed, catKey, typeKey, sugMap, winWords){
+  var cat = CATS[catKey];
+  var map = {}; /* phrase -> {demand, comp, src} */
+  function put(phrase, demand, comp, src){
+    phrase = (phrase||"").replace(/\s+/g," ").trim();
+    if (phrase.length < 4) return;
+    var key = phrase.toLowerCase();
+    demand = Math.round(demand); comp = Math.round(comp);
+    if (!map[key] || map[key].demand < demand) map[key] = { phrase:phrase, demand:demand, comp:comp, src:src };
+  }
+  /* 1) real autocomplete suggestions — strongest signal */
+  Object.keys(sugMap).forEach(function(seed){
+    var list = sugMap[seed] || [];
+    list.forEach(function(sug, idx){
+      var posBonus = Math.max(0, 26 - idx*3);
+      var base = 52 + posBonus;
+      var comp = clamp(88 - sug.split(" ").length*7 + (idx<3?14:0), 22, 94);
+      put(sug, clamp(base, 30, 97), comp, "yt");
+    });
+  });
+  /* 2) category core patterns */
+  cat.patterns.forEach(function(p){ put(p[0], p[1], clamp(96 - p[1]*0.45, 30, 92), "gen"); });
+  /* 3) combos with name / hook elements */
+  var name = parsed.name, powers = parsed.powers, roles = parsed.roles;
+  if (name){
+    put(cat.core + " " + name, 84, 46, "gen");
+    put(name + " " + cat.core + " كامل", 80, 42, "gen");
+    put("قصة " + name + " كاملة", 66, 34, "gen");
+    put(cat.core + " " + name + " بالعربي", 58, 30, "gen");
+  }
+  powers.slice(0,3).forEach(function(pw){
+    put(cat.core + " " + pw, 72, 52, "gen");
+    put(cat.core + " كامل " + pw, 64, 44, "gen");
+  });
+  if (parsed.numPhrase){
+    put(cat.core + " " + parsed.numPhrase, 76, 48, "gen");
+    put(cat.noun + " " + parsed.numPhrase, 62, 40, "gen");
+  }
+  if (roles.length && powers.length){
+    put(cat.core + " " + roles[0] + " " + powers[0], 68, 38, "gen");
+  }
+  if (roles.length){
+    put(cat.core + " " + roles[0] + " فاشل يصبح الأقوى", 70, 36, "gen");
+    put(cat.core + " " + roles[0] + " ضعيف يصبح الأقوى", 66, 34, "gen");
+  }
+  /* hook-derived long tails */
+  var hookWords = parsed.hook.split(" ").filter(function(w){ return w.length>2; });
+  if (hookWords.length >= 4){
+    put(cat.core + " " + hookWords.slice(0,4).join(" "), 58, 26, "gen");
+    put(cat.core + " " + hookWords.slice(0,3).join(" ") + " كامل", 55, 24, "gen");
+  }
+  put(cat.core + " من البداية للنهاية", 60, 36, "gen");
+  put(cat.core + " قصة كاملة بدون حذف", 57, 30, "gen");
+  if (typeKey === "shorts"){
+    put(cat.core + " شورتس", 64, 44, "gen");
+    put(cat.noun + " شورتس مترجم", 52, 34, "gen");
+  }
+  if (typeKey === "part" && name){
+    put(cat.core + " " + name + " الجزء الأول", 62, 32, "gen");
+  }
+  parsed.latin.forEach(function(l){ put(l + " recap", 44, 28, "gen"); put(l + " full story", 40, 24, "gen"); });
+
+  var rows = Object.keys(map).map(function(k){
+    var r = map[k];
+    /* small deterministic jitter so near-equal phrases don't tie exactly */
+    var j = (hashStr(r.phrase) % 7) - 3;
+    r.demand = clamp(r.demand + j, 5, 98);
+    r.comp = clamp(r.comp + ((hashStr(r.phrase+"c") % 7) - 3), 8, 97);
+    r.opp = clamp(Math.round(r.demand*0.62 + (100-r.comp)*0.38), 1, 99);
+    return r;
+  });
+  /* boost from the user's own channels: phrases containing words that actually won views */
+  if (winWords && winWords.length){
+    rows.forEach(function(r){
+      for (var i=0;i<winWords.length;i++){
+        if (r.phrase.indexOf(winWords[i]) > -1){
+          r.demand = clamp(r.demand + 7, 5, 98);
+          r.opp = clamp(Math.round(r.demand*0.62 + (100-r.comp)*0.38), 1, 99);
+          if (r.src === "gen") r.src = "ch";
+          break;
+        }
+      }
+    });
+  }
+  rows.sort(function(a,b){ return b.opp - a.opp; });
+  return rows.slice(0, 24);
+}
+
+/* ================= Title suggestions ================= */
+function buildTitleSuggestions(parsed, catKey, typeKey){
+  var cat = CATS[catKey];
+  var hook = parsed.hook || parsed.raw;
+  var name = parsed.name;
+  var tail = cat.core + (typeKey==="shorts" ? "" : " كامل");
+  var out = [], seen = {};
+  function add(t){
+    t = t.replace(/\s+/g," ").trim();
+    if (t.length < 15 || seen[t]) return;
+    seen[t] = 1; out.push(t);
+  }
+  var hookTrim = hook.length > 62 ? hook.slice(0, 62).replace(/\s+\S*$/,"") + "…" : hook;
+  add(hookTrim + " 😱🔥 " + tail);
+  if (parsed.numPhrase) add(parsed.numPhrase + "! " + hookTrim + " 😱 " + tail);
+  if (name) add(hookTrim + " | " + name + " — " + tail);
+  if (parsed.powers.length >= 1 && parsed.roles.length >= 1)
+    add("أضعف " + parsed.roles[0] + " اكتشف " + (parsed.powers.indexOf("كتاب")>-1?"":"") + "سر " + parsed.powers[0] + " وبقى الأقوى 😱🔥 " + tail);
+  if (name) add(tail + " — " + name + ": " + hookTrim);
+  add(hookTrim + " 🔥 " + cat.core);
+  if (parsed.powers.length >= 2)
+    add(parsed.powers[0] + " و" + parsed.powers[1] + "! " + hookTrim + " 😱 " + tail);
+  return out.slice(0,5).map(function(t){
+    return { title:t, score: scoreTitle(t, parseTitle(t, catKey)).score };
+  }).sort(function(a,b){ return b.score - a.score; });
+}
+
+/* ================= Render ================= */
+var lastRows = [], lastParsed = null, lastCatKey = "anime", lastTypeKey = "full", lastSugs = null;
+
+function renderKeywords(){
+  var sortBy = $("sortSel").value;
+  var rows = lastRows.slice();
+  if (sortBy === "demand") rows.sort(function(a,b){ return b.demand - a.demand; });
+  else if (sortBy === "comp") rows.sort(function(a,b){ return a.comp - b.comp; });
+  else rows.sort(function(a,b){ return b.opp - a.opp; });
+  $("kwRows").innerHTML = rows.map(function(r){
+    return '<div class="kw-row">' +
+      '<div class="kw-name">' + esc(r.phrase) + (r.src==="yt" ? '<span class="src src-yt">بحث يوتيوب</span>' : r.src==="ch" ? '<span class="src src-ch">من قناتك</span>' : '<span class="src src-gen">مقترحة</span>') + '</div>' +
+      '<div class="metric"><div class="val">' + r.demand + '<small>' + levelLabel(r.demand) + '</small></div><div class="bar"><i class="' + barClass(r.demand) + '" style="width:' + r.demand + '%"></i></div></div>' +
+      '<div class="metric"><div class="val">' + r.comp + '<small>' + compLabel(r.comp) + '</small></div><div class="bar"><i class="' + barClass(r.comp, true) + '" style="width:' + r.comp + '%"></i></div></div>' +
+      '<div class="metric"><div class="val">' + r.opp + '<small>فرصة</small></div><div class="bar"><i class="opp" style="width:' + r.opp + '%"></i></div></div>' +
+      '<button class="copy-btn" type="button" data-kw="' + esc(r.phrase) + '" aria-label="نسخ الكلمة المفتاحية">' + copyIcon() + '</button>' +
+    '</div>';
+  }).join("");
+  var btns = $("kwRows").querySelectorAll("[data-kw]");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ copyText(this.getAttribute("data-kw"), this); });
+  }
+}
+function copyIcon(){
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+}
+function searchIcon(){
+  return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+}
+
+function renderAll(parsed, rows, sugs, liveOk){
+  lastParsed = parsed; lastRows = rows; lastSugs = sugs;
+  /* suggestions section */
+  var dot = $("liveDot"), dotTxt = $("liveDotTxt");
+  if (liveOk){ dot.className = "live-dot on"; dotTxt.textContent = "بحث يوتيوب المباشر: متصل ✅"; }
+  else { dot.className = "live-dot err"; dotTxt.textContent = "بحث يوتيوب المباشر: تعذّر الاتصال — النتائج من محرك الأنماط"; }
+  var groupsHtml = "";
+  var seedKeys = Object.keys(sugs || {});
+  var anySug = false;
+  seedKeys.forEach(function(seed){
+    var list = (sugs[seed] || []).slice(0, 8);
+    if (!list.length) return;
+    anySug = true;
+    groupsHtml += '<div class="panel sug-group"><h3>الناس بتدوّر بـ <b>«' + esc(seed) + '»</b> وبتكمل:</h3><div class="chips">' +
+      list.map(function(s){ return '<button class="chip" type="button" data-sug="' + esc(s) + '">' + searchIcon() + esc(s) + '<span class="add">+</span></button>'; }).join("") +
+      '</div></div>';
+  });
+  $("sugGroups").innerHTML = groupsHtml || '<div class="panel sug-group"><h3>مفيش اقتراحات مباشرة رجعت للعبارات دي — جرّب عنوانًا أوضح أو اتأكد من الاتصال.</h3></div>';
+  $("sugSection").classList.remove("hidden");
+  var chips = $("sugGroups").querySelectorAll("[data-sug]");
+  for (var i=0;i<chips.length;i++) chips[i].addEventListener("click", function(){ copyText(this.getAttribute("data-sug"), null); });
+
+  /* keywords */
+  $("kwSection").classList.remove("hidden");
+  renderKeywords();
+
+  /* title analysis */
+  var sc = scoreTitle(parsed.raw, parsed);
+  $("scoreNum").textContent = sc.score;
+  var ring = $("ringFg"), C = 314;
+  ring.style.strokeDashoffset = String(C - C * sc.score / 100);
+  ring.style.stroke = sc.score >= 75 ? "var(--green)" : sc.score >= 50 ? "var(--amber)" : "var(--red)";
+  $("scoreVerdict").textContent = sc.score >= 80 ? "عنوان قوي — جاهز للنشر" : sc.score >= 60 ? "عنوان كويس — محتاج لمسات" : sc.score >= 40 ? "عنوان متوسط — الهوك ضائع" : "عنوان ضعيف — أعد صياغته";
+  $("scoreSub").textContent = sc.score >= 60 ? "ركّز على النواقص اللي تحت وهتوصل لدرجة النشر المثالية." : "النواقص اللي تحت هي الفرق بين عنوان بيعدّي وعنوان بيجيب نقرات.";
+  $("checksList").innerHTML = sc.checks.map(function(c){
+    return '<li><span class="ic ' + (c.ok ? "ok" : "no") + '">' + (c.ok
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>') +
+      '</span><span>' + esc(c.label) + '<small>' + esc(c.tip) + '</small></span></li>';
+  }).join("");
+
+  /* title suggestions */
+  var tsugs = buildTitleSuggestions(parsed, lastCatKey, lastTypeKey);
+  $("titleSugs").innerHTML = tsugs.map(function(s){
+    var cls = s.score >= 75 ? "sc-good" : s.score >= 55 ? "sc-mid" : "sc-bad";
+    return '<div class="tsug"><p>' + esc(s.title) + '</p><div class="sc"><b class="' + cls + '">' + s.score + '</b><span>القوة</span></div>' +
+      '<button class="copy-btn" type="button" data-title="' + esc(s.title) + '" aria-label="نسخ العنوان المقترح">' + copyIcon() + '</button></div>';
+  }).join("");
+  var tb = $("titleSugs").querySelectorAll("[data-title]");
+  for (var j=0;j<tb.length;j++) tb[j].addEventListener("click", function(){ copyText(this.getAttribute("data-title"), this); });
+  $("titleArea").classList.remove("hidden");
+  $("testSection").classList.remove("hidden");
+  var firstTest = document.querySelector(".test-in");
+  if (firstTest && !firstTest.value) firstTest.value = parsed.raw;
+
+  /* publish pack */
+  var bestTitle = tsugs.length ? tsugs[0].title : parsed.raw;
+  $("packTitle").textContent = bestTitle;
+  var descLines = rows.slice(0,10).map(function(r, idx){ return (idx+1) + ". " + r.phrase; }).join("\n");
+  $("packDesc").textContent = descLines;
+  var tags = [], tagSeen = {};
+  rows.forEach(function(r){ if (!tagSeen[r.phrase]){ tagSeen[r.phrase]=1; tags.push(r.phrase); } });
+  if (parsed.name && !tagSeen[parsed.name]) tags.unshift(parsed.name);
+  parsed.latin.forEach(function(l){ if (!tagSeen[l]){ tagSeen[l]=1; tags.push(l); } });
+  var tagStr = tags.join("، ");
+  while (tagStr.length > 495 && tags.length > 6){ tags.pop(); tagStr = tags.join("، "); }
+  $("packTags").textContent = tagStr;
+  $("tagCount").textContent = "— " + tagStr.length + " / 500 حرف (حد يوتيوب)";
+  var hash = [parsed.cat.hash];
+  if (parsed.name) hash.push("#" + parsed.name.replace(/\s+/g,"_"));
+  hash.push("#" + parsed.cat.noun + "_كامل", "#قصص_كاملة", "#" + parsed.cat.noun);
+  $("packHash").textContent = hash.slice(0,5).join(" ");
+  $("packSection").classList.remove("hidden");
+}
+
+/* ================= Main flow ================= */
+var analyzing = false;
+function analyze(){
+  if (analyzing) return;
+  var raw = $("titleInput").value.replace(/\s+/g," ").trim();
+  if (raw.length < 8){ toast("اكتب عنوان الفيديو الأول 📝"); $("titleInput").focus(); return; }
+  lastCatKey = $("catSel").value; lastTypeKey = $("typeSel").value;
+  var parsed = parseTitle(raw, lastCatKey);
+  var btn = $("analyzeBtn");
+  analyzing = true; btn.disabled = true; btn.classList.add("loading");
+  var seeds = buildSeeds(parsed, lastCatKey);
+  var sugMap = {}, liveOk = false, pending = seeds.length;
+  if (!pending){ finish(); return; }
+  seeds.forEach(function(seed){
+    fetchSuggest(seed).then(function(list){
+      if (list && list.length){ liveOk = true; sugMap[seed] = list; }
+      if (--pending === 0) finish();
+    });
+  });
+  function finish(){
+    analyzing = false; btn.disabled = false; btn.classList.remove("loading");
+    var rows = buildKeywords(parsed, lastCatKey, lastTypeKey, sugMap, CHANNEL_WINWORDS);
+    renderAll(parsed, rows, sugMap, liveOk);
+    $("kwSection").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+}
+
+$("analyzeBtn").addEventListener("click", analyze);
+$("titleInput").addEventListener("keydown", function(e){ if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) analyze(); });
+$("sortSel").addEventListener("change", renderKeywords);
+$("copyTopKw").addEventListener("click", function(){
+  if (!lastRows.length) return;
+  copyText(lastRows.slice(0,10).map(function(r){ return r.phrase; }).join("\n"), this);
+});
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click", function(){ copyText($(this.getAttribute("data-copy")).textContent, this); });
+});
+document.querySelectorAll(".ex-chip").forEach(function(b){
+  b.addEventListener("click", function(){
+    $("titleInput").value = this.getAttribute("data-ex");
+    $("catSel").value = this.getAttribute("data-cat");
+    analyze();
+  });
+});
+$("downloadPack").addEventListener("click", function(){
+  if (!lastParsed) return;
+  var txt = "باقة SEO — " + lastParsed.raw + "\n" + "=".repeat(40) + "\n\n" +
+    "العنوان المقترح:\n" + $("packTitle").textContent + "\n\n" +
+    "كلمات الوصف:\n" + $("packDesc").textContent + "\n\n" +
+    "التاجات:\n" + $("packTags").textContent + "\n\n" +
+    "الهاشتاجات:\n" + $("packHash").textContent + "\n\n" +
+    "كل الكلمات المفتاحية (بحث / منافسة / فرصة):\n" +
+    lastRows.map(function(r){ return "- " + r.phrase + " | " + r.demand + " / " + r.comp + " / " + r.opp; }).join("\n");
+  var blob = new Blob([txt], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "seo-pack.txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("تم تحميل الباقة ✅");
+});
+
+/* ================= Channels ================= */
+function V(id, title, pub, views){ return { id:id, title:title, pub:pub, views:views }; }
+var SNAPSHOT_DATE = "10 ديسمبر 2026";
+var ANALYZED = {};
+var ACTIVE_CH = "all";
+var CHANNEL_WINWORDS = [];
+var WIN_DETAIL = [];
+var STOPW = {"اللي":1,"على":1,"الى":1,"إلى":1,"في":1,"من":1,"ما":1,"لا":1,"هو":1,"هي":1,"كان":1,"بعد":1,"قبل":1,"عند":1,"لما":1,"بس":1,"ده":1,"دي":1,"كل":1,"أي":1,"ان":1,"أن":1,"إن":1,"مع":1,"عن":1,"غير":1,"بين":1,"الجزء":1,"ملخص":1,"كامل":1,"the":1,"a":1,"an":1,"and":1,"to":1,"of":1,"in":1,"was":1,"he":1,"she":1,"his":1,"her":1,"with":1,"for":1,"that":1,"this":1,"had":1,"were":1,"they":1,"them":1,"then":1,"when":1,"every":1,"story":1,"original":1,"shorts":1};
+function fmtViews(n){ if (n == null) return "—"; if (n >= 1000000) return (Math.round(n/100000)/10) + "M"; if (n >= 1000) return (Math.round(n/100)/10) + "K"; return String(n); }
+function tokenize(title){
+  return title.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(function(w){ return w.length >= 3 && !STOPW[w]; });
+}
+function computeWinWords(videos){
+  var m = {};
+  videos.forEach(function(v){
+    var seen = {};
+    tokenize(v.title).forEach(function(w){
+      if (seen[w]) return; seen[w] = 1;
+      if (!m[w]) m[w] = { w:w, weight:0, total:0, count:0 };
+      m[w].weight += Math.log10((v.views || 0) + 1);
+      m[w].total += (v.views || 0);
+      m[w].count += 1;
+    });
+  });
+  return Object.keys(m).map(function(k){ var o = m[k]; o.avg = Math.round(o.total / o.count); return o; })
+    .sort(function(a,b){ return b.weight - a.weight; });
+}
+function activeVideos(){
+  if (ACTIVE_CH === "none") return [];
+  if (ACTIVE_CH === "all") return Object.keys(ANALYZED).reduce(function(acc, id){ return acc.concat(ANALYZED[id].videos); }, []);
+  return ANALYZED[ACTIVE_CH] ? ANALYZED[ACTIVE_CH].videos : [];
+}
+function setActive(id){
+  ACTIVE_CH = id;
+  WIN_DETAIL = computeWinWords(activeVideos());
+  CHANNEL_WINWORDS = WIN_DETAIL.slice(0, 14).map(function(o){ return o.w; });
+  renderActiveBar(); renderChannels(); renderInsights();
+}
+function renderActiveBar(){
+  var html = '<span class="lbl">الاقتراحات مبنية على بيانات:</span>';
+  html += '<button type="button" class="act-chip' + (ACTIVE_CH==="all" ? " on" : "") + '" data-act="all">كل القنوات المحلّلة</button>';
+  Object.keys(ANALYZED).forEach(function(id){
+    html += '<button type="button" class="act-chip' + (ACTIVE_CH===id ? " on" : "") + '" data-act="' + id + '">' + esc(ANALYZED[id].name.split("—")[0].trim()) + '</button>';
+  });
+  html += '<button type="button" class="act-chip' + (ACTIVE_CH==="none" ? " on" : "") + '" data-act="none">من غير قناة</button>';
+  $("activeBar").innerHTML = html;
+  var bs = $("activeBar").querySelectorAll("[data-act]");
+  for (var i=0;i<bs.length;i++) bs[i].addEventListener("click", function(){ setActive(this.getAttribute("data-act")); toast("اتحدّث أساس الاقتراحات — حلّل العنوان من جديد لتطبيقها"); });
+}
+function renderChannels(){
+  var ids = Object.keys(ANALYZED);
+  $("chGrid").innerHTML = ids.map(function(id){
+    var ch = ANALYZED[id];
+    var top = ch.videos.slice().sort(function(a,b){ return (b.views||0) - (a.views||0); }).slice(0,5);
+    var words = computeWinWords(ch.videos).slice(0,8);
+    return '<div class="panel ch-card' + (ACTIVE_CH===id ? " active" : "") + '">' +
+      '<div class="ch-head"><div><h3>' + esc(ch.name) + '</h3>' +
+      (ch.handle ? '<div class="handle">' + esc(ch.handle) + '</div>' : '') +
+      '<a href="https://www.youtube.com/channel/' + id + '" target="_blank" rel="noopener">فتح القناة على يوتيوب ↗</a></div>' +
+      '<span class="ch-status ' + (ch.live ? "live" : "snap") + '">' + (ch.live ? "بيانات مباشرة الآن" : "نسخة محفوظة — " + SNAPSHOT_DATE) + '</span></div>' +
+      '<ul class="ch-top">' + top.map(function(v, i){
+        return '<li><span class="rank">' + (i+1) + '</span><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + esc(v.title) + '</a><span class="views">' + fmtViews(v.views) + ' مشاهدة</span></li>';
+      }).join("") + '</ul>' +
+      (words.length ? '<div class="ch-words"><h4>كلمات بتكسب في القناة دي (مرجّحة بالمشاهدات):</h4>' + words.map(function(o){ return '<span class="ww-chip">' + esc(o.w) + '</span>'; }).join("") + '</div>' : '') +
+      '<div class="ch-actions"><button type="button" class="btn btn-ghost" data-use="' + id + '">استخدمها في الاقتراحات</button>' +
+      '<button type="button" class="btn btn-ghost" data-refresh="' + id + '">🔄 تحديث مباشر</button></div>' +
+    '</div>';
+  }).join("");
+  $("chGrid").querySelectorAll("[data-use]").forEach(function(b){ b.addEventListener("click", function(){ setActive(this.getAttribute("data-use")); toast("بقت هي أساس الاقتراحات ✅"); }); });
+  $("chGrid").querySelectorAll("[data-refresh]").forEach(function(b){ b.addEventListener("click", function(){ refreshChannel(this.getAttribute("data-refresh"), this); }); });
+}
+function renderInsights(){
+  var vids = activeVideos();
+  var panel = $("insightsPanel");
+  if (!vids.length){ panel.classList.add("hidden"); return; }
+  function grp(fn){ var a = vids.filter(fn), b = vids.filter(function(v){ return !fn(v); });
+    function avg(l){ return l.length ? Math.round(l.reduce(function(s,v){ return s + (v.views||0); }, 0) / l.length) : 0; }
+    return { a:a, b:b, avgA:avg(a), avgB:avg(b) }; }
+  function cmp(label, g, minN){
+    if (g.a.length < minN || g.b.length < minN || g.avgB === 0) return null;
+    var diff = Math.round((g.avgA - g.avgB) / g.avgB * 100);
+    if (Math.abs(diff) < 20) return null;
+    return label + ": متوسط <b>" + fmtViews(g.avgA) + "</b> مشاهدة (" + g.a.length + " فيديو) مقابل <b>" + fmtViews(g.avgB) + "</b> من غيرها (" + g.b.length + " فيديو) — فرق <b>" + (diff > 0 ? "+" : "") + diff + "%</b>";
+  }
+  var out = [];
+  var total = vids.reduce(function(s,v){ return s + (v.views||0); }, 0);
+  var topV = vids.slice().sort(function(a,b){ return (b.views||0)-(a.views||0); })[0];
+  out.push("أحدث <b>" + vids.length + "</b> فيديو جابوا مجموع <b>" + fmtViews(total) + "</b> مشاهدة (متوسط <b>" + fmtViews(Math.round(total / vids.length)) + "</b>) — الأعلى: «" + esc(topV.title) + "» بـ <b>" + fmtViews(topV.views) + "</b>.");
+  [ cmp("العناوين اللي فيها رقم", grp(function(v){ return /\d/.test(v.title); }), 3),
+    cmp("العناوين بصيغة سؤال", grp(function(v){ return /[؟?]|ليه|إيه|مين|ازاي|ليه|Why|How|Who/i.test(v.title); }), 3),
+    cmp("العناوين اللي فيها «كامل»", grp(function(v){ return v.title.indexOf("كامل") > -1; }), 3),
+    cmp("العناوين اللي بتبدأ بهوك (مش بـ«ملخص»)", grp(function(v){ return v.title.indexOf("ملخص") !== 0; }), 3),
+    cmp("الفيديوهات الطويلة (مش شورتس)", grp(function(v){ return !/shorts|شورتس/i.test(v.title); }), 3),
+    cmp("العناوين القصيرة (60 حرف أو أقل)", grp(function(v){ return v.title.length <= 60; }), 3)
+  ].forEach(function(s){ if (s) out.push(s); });
+  if (WIN_DETAIL.length) out.push("أقوى كلمات مرجّحة بالمشاهدات: <b>" + WIN_DETAIL.slice(0,6).map(function(o){ return esc(o.w); }).join("، ") + "</b> — الأداة بترفع ترتيب أي كلمة مفتاحية فيها الكلمات دي.");
+  $("insightsTitle").textContent = ACTIVE_CH === "all" ? "أنماط بتكسب على القنوات المحلّلة (من الأرقام الفعلية)" : ACTIVE_CH === "none" ? "أنماط القناة" : "أنماط بتكسب في «" + ANALYZED[ACTIVE_CH].name.split("—")[0].trim() + "» (من الأرقام الفعلية)";
+  $("insightsList").innerHTML = out.map(function(s){ return "<li><span>" + s + "</span></li>"; }).join("");
+  panel.classList.remove("hidden");
+}
+/* ---- live fetching (no API key, no login) ---- */
+function fetchT(url, ms, asText){
+  return new Promise(function(res, rej){
+    var c = new AbortController();
+    var t = setTimeout(function(){ c.abort(); rej(new Error("timeout")); }, ms || 9000);
+    fetch(url, { signal: c.signal }).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return asText ? r.text() : r.json(); })
+      .then(function(d){ clearTimeout(t); res(d); }, function(e){ clearTimeout(t); rej(e); });
+  });
+}
+function fetchChannelVideos(id){
+  var piped = ["https://pipedapi.kavin.rocks", "https://pipedapi.adminforge.de", "https://pipedapi.reallyaweso.me"];
+  var inv = ["https://inv.nadeko.net", "https://invidious.nerdvpn.de", "https://yt.cdaut.de"];
+  function tryPiped(i){
+    if (i >= piped.length) return tryInv(0);
+    return fetchT(piped[i] + "/channel/" + id, 9000).then(function(d){
+      var vids = (d.relatedStreams || []).map(function(s){
+        return { id: (s.url || "").split("v=")[1] || "", title: s.title || "", views: s.views || 0, pub: s.uploaded ? new Date(s.uploaded).toISOString().slice(0,10) : "" };
+      }).filter(function(v){ return v.title; });
+      if (!vids.length) throw new Error("empty");
+      return { name: d.name || "", videos: vids.slice(0, 30) };
+    }).catch(function(){ return tryPiped(i + 1); });
+  }
+  function tryInv(i){
+    if (i >= inv.length) return tryRss();
+    return fetchT(inv[i] + "/api/v1/channels/" + id, 9000).then(function(d){
+      var vids = (d.latestVideos || []).map(function(s){
+        return { id: s.videoId || "", title: s.title || "", views: s.viewCount || 0, pub: s.published ? new Date(s.published * 1000).toISOString().slice(0,10) : "" };
+      }).filter(function(v){ return v.title; });
+      if (!vids.length) throw new Error("empty");
+      return { name: d.author || "", videos: vids.slice(0, 30) };
+    }).catch(function(){ return tryInv(i + 1); });
+  }
+  function tryRss(){
+    var feed = "https://www.youtube.com/feeds/videos.xml?channel_id=" + id;
+    return fetchT("https://api.allorigins.win/raw?url=" + encodeURIComponent(feed), 12000, true).then(function(xml){
+      var doc = new DOMParser().parseFromString(xml, "text/xml");
+      var entries = doc.getElementsByTagName("entry"), vids = [];
+      var feedTitle = doc.getElementsByTagName("title")[0];
+      for (var i = 0; i < entries.length; i++){
+        var e = entries[i];
+        var st = e.getElementsByTagName("media:statistics")[0];
+        var vid = e.getElementsByTagName("yt:videoId")[0];
+        vids.push({ id: vid ? vid.textContent : "", title: e.getElementsByTagName("title")[0].textContent,
+          views: st ? parseInt(st.getAttribute("views") || "0", 10) : 0,
+          pub: (e.getElementsByTagName("published")[0] || {}).textContent ? e.getElementsByTagName("published")[0].textContent.slice(0,10) : "" });
+      }
+      if (!vids.length) throw new Error("empty");
+      return { name: feedTitle ? feedTitle.textContent : "", videos: vids };
+    });
+  }
+  return tryPiped(0);
+}
+function resolveInput(raw){
+  raw = (raw || "").trim();
+  var m = raw.match(/UC[A-Za-z0-9_-]{22}/);
+  if (m) return Promise.resolve({ id: m[0] });
+  var h = raw.match(/@([A-Za-z0-9._-]{2,})/);
+  var handle = h ? "@" + h[1] : null;
+  if (!handle){
+    var u = raw.match(/youtube\.com\/(?:c|user)\/([A-Za-z0-9._-]+)/);
+    if (u) handle = "@" + u[1];
+  }
+  if (!handle) return Promise.reject(new Error("bad-input"));
+  return fetchT("https://yt.lemnoslife.com/channels?part=snippet&forHandle=" + encodeURIComponent(handle), 9000)
+    .then(function(d){
+      if (d && d.items && d.items.length) return { id: d.items[0].id, name: (d.items[0].snippet || {}).title || "", handle: handle };
+      throw new Error("nf");
+    })
+    .catch(function(){
+      return fetchT("https://api.allorigins.win/raw?url=" + encodeURIComponent("https://www.youtube.com/" + handle), 14000, true)
+        .then(function(html){
+          var mm = html.match(/"channelId":"(UC[A-Za-z0-9_-]{22})"/) || html.match(/channel_id=(UC[A-Za-z0-9_-]{22})/);
+          if (mm) return { id: mm[1], handle: handle };
+          throw new Error("nf");
+        });
+    });
+}
+function refreshChannel(id, btn){
+  if (btn) btn.disabled = true;
+  return fetchChannelVideos(id).then(function(r){
+    ANALYZED[id].videos = r.videos;
+    if (r.name) ANALYZED[id].name = r.name;
+    ANALYZED[id].live = true;
+    setActive(ACTIVE_CH);
+    toast("اتحدّثت بيانات القناة مباشرة ✅");
+  }).catch(function(){
+    toast("تعذّر الجلب المباشر دلوقتي — البيانات المعروضة هي المتاحة");
+  }).then(function(){ if (btn) btn.disabled = false; });
+}
+function addChannelFromInput(raw, msgEl, btn){
+  btn.disabled = true; btn.classList.add("loading");
+  msgEl.textContent = "جارٍ تحديد القناة وجلب فيديوهاتها العامة…";
+  return resolveInput(raw).then(function(r){
+    return fetchChannelVideos(r.id).then(function(data){
+      ANALYZED[r.id] = { name: data.name || r.name || ("قناة " + r.id.slice(0, 10) + "…"), handle: r.handle || "", videos: data.videos, live: true };
+      setActive(r.id);
+      msgEl.textContent = "✅ اتحلّلت القناة وبقت هي أساس الاقتراحات. حلّل أي عنوان من فوق عشان تشوف كلمات مبنية على بياناتها.";
+      toast("اتحلّلت القناة ✅");
+    });
+  }).catch(function(){
+    msgEl.textContent = "⚠️ تعذّر الوصول لبيانات القناة دي من المصادر العامة دلوقتي — اتأكد من الرابط أو الـ handle، أو جرّب تاني بعد شوية. (الأداة بتجرب أكتر من مصدر عام تلقائيًا.)";
+  }).then(function(){ btn.disabled = false; btn.classList.remove("loading"); });
+}
+$("chBtn").addEventListener("click", function(){
+  var raw = $("chInput").value.trim();
+  if (!raw){ toast("الصق رابط القناة أو الـ handle الأول"); return; }
+  addChannelFromInput(raw, $("chMsg"), this);
+});
+$("chInput").addEventListener("keydown", function(e){ if (e.key === "Enter") $("chBtn").click(); });
+setActive("all");
+
+/* ================= Competitor comparison ================= */
+var COMPETITOR = null;
+$("compBtn").addEventListener("click", function(){
+  var raw = $("compInput").value.trim();
+  if (!raw){ toast("الصق رابط قناة المنافس الأول"); return; }
+  var btn = this; btn.disabled = true; btn.classList.add("loading");
+  $("compMsg").textContent = "جارٍ تحديد قناة المنافس وجلب فيديوهاتها العامة…";
+  resolveInput(raw).then(function(r){
+    return fetchChannelVideos(r.id).then(function(data){
+      COMPETITOR = { id: r.id, name: data.name || r.name || "قناة المنافس", videos: data.videos };
+      renderCompetitor();
+      $("compMsg").textContent = "✅ اتجلبت بيانات المنافس — دي الفجوات اللي يقدر يستغلها:";
+    });
+  }).catch(function(){
+    $("compMsg").textContent = "⚠️ تعذّر جلب بيانات المنافس من المصادر العامة دلوقتي — اتأكد من الرابط أو الـ handle وجرّب تاني.";
+  }).then(function(){ btn.disabled = false; btn.classList.remove("loading"); });
+});
+function renderCompetitor(){
+  var mine = activeVideos();
+  var myName = ACTIVE_CH === "all" ? "قنواتك المحلّلة" : ACTIVE_CH === "none" ? "قنواتك" : ANALYZED[ACTIVE_CH].name.split("—")[0].trim();
+  var corpus = mine.map(function(v){ return v.title.toLowerCase(); }).join("\n");
+  var compWords = computeWinWords(COMPETITOR.videos);
+  var gaps = compWords.filter(function(o){ return corpus.indexOf(o.w) === -1; }).slice(0, 10);
+  /* bigrams from competitor's top titles */
+  var bg = {};
+  COMPETITOR.videos.forEach(function(v){
+    var ws = tokenize(v.title);
+    for (var i = 0; i + 1 < ws.length; i++){
+      var pair = ws[i] + " " + ws[i+1];
+      if (!bg[pair]) bg[pair] = { p: pair, total: 0, count: 0 };
+      bg[pair].total += (v.views || 0); bg[pair].count += 1;
+    }
+  });
+  var gapPhrases = Object.keys(bg).map(function(k){ return bg[k]; })
+    .filter(function(o){ return corpus.indexOf(o.p) === -1 && o.count >= 1; })
+    .sort(function(a,b){ return b.total - a.total; }).slice(0, 6);
+  var top = COMPETITOR.videos.slice().sort(function(a,b){ return (b.views||0) - (a.views||0); }).slice(0, 5);
+  var html = '<h3 style="font-size:16.5px;font-weight:800;margin-top:16px">المنافس: ' + esc(COMPETITOR.name) + ' — أعلى فيديوهاته</h3>' +
+    '<ul class="ch-top">' + top.map(function(v, i){
+      return '<li><span class="rank">' + (i+1) + '</span><a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">' + esc(v.title) + '</a><span class="views">' + fmtViews(v.views) + ' مشاهدة</span></li>';
+    }).join("") + '</ul>';
+  if (!mine.length){
+    html += '<p class="note">الصق رابط قناتك وحلّلها الأول عشان المقارنة تطلع الفجوات بينك وبينه.</p>';
+  } else if (gaps.length){
+    html += '<h3 style="font-size:16.5px;font-weight:800;margin-top:18px">كلمات المنافس متفوق بيها ومش موجودة في عناوين ' + esc(myName) + ':</h3>' +
+      '<ul class="gap-list">' + gaps.map(function(o){
+        return '<li><span class="gw">' + esc(o.w) + '</span><span>ظهرت في ' + o.count + ' عنوان عند المنافس</span><span class="gv">متوسط ' + fmtViews(o.avg) + ' مشاهدة</span></li>';
+      }).join("") + '</ul>';
+    if (gapPhrases.length){
+      html += '<h3 style="font-size:15.5px;font-weight:800;margin-top:16px">عبارات من عناوينه الأعلى مشاهدة وانت مش بتستخدمها:</h3><div class="chips">' +
+        gapPhrases.map(function(o){ return '<span class="chip">' + esc(o.p) + '</span>'; }).join("") + '</div>';
+    }
+    html += '<p class="note">الاستغلال العملي: جرّب تدخل الكلمات دي في عنوانك الجاي لو مناسبة لقصتك فعلًا — دي كلمات أثبتت إنها بتجيب مشاهدات عند المنافس وجمهورك المستهدف واحد.</p>';
+  } else {
+    html += '<p class="note">مفيش فجوات واضحة — كلمات المنافس القوية موجودة أصلًا في عناوين ' + esc(myName) + '. ركّز على جودة الهوك والصورة.</p>';
+  }
+  $("compResult").innerHTML = html;
+}
+
+/* ================= Title A/B test ================= */
+var CHECK_NAMES = ["الطول المناسب", "الهوك في أول العنوان", "وجود رقم", "كلمات القوة", "كلمة البحث الأساسية", "الإيموجي"];
+$("testBtn").addEventListener("click", function(){
+  var inputs = Array.prototype.slice.call(document.querySelectorAll(".test-in")).map(function(i){ return i.value.trim(); }).filter(Boolean);
+  if (inputs.length < 2){ toast("حط عنوانين على الأقل للمقارنة"); return; }
+  var catKey = $("catSel").value;
+  var res = inputs.map(function(t){
+    var p = parseTitle(t, catKey), s = scoreTitle(t, p);
+    return { t: t, score: s.score, checks: s.checks };
+  });
+  res.sort(function(a,b){ return b.score - a.score; });
+  var win = res[0];
+  var reasons = [];
+  win.checks.forEach(function(c, i){
+    if (c.ok && res.slice(1).every(function(r){ return !r.checks[i].ok; })) reasons.push(CHECK_NAMES[i]);
+  });
+  var html = '<p style="font-weight:800;font-family:Cairo,sans-serif;font-size:17px;margin:0">🏆 الأقوى: العنوان رقم 1 في الترتيب تحت' +
+    (reasons.length ? ' — كسب عشان متفوق في: ' + reasons.join("، ") : ' — كسب بمجموع النقاط العام') + '.</p>';
+  html += res.map(function(r, i){
+    var failed = r.checks.map(function(c, j){ return c.ok ? null : CHECK_NAMES[j]; }).filter(Boolean);
+    return '<div class="test-row' + (i === 0 ? " winner" : "") + '"><p>' + esc(r.t) +
+      '<small>' + (failed.length ? "نواقص: " + failed.join("، ") : "مكتمل في كل المعايير ✅") + '</small></p>' +
+      (i === 0 ? '<span class="win-badge">الأقوى 🏆</span>' : '') +
+      '<div class="sc"><b class="' + (r.score >= 75 ? "sc-good" : r.score >= 55 ? "sc-mid" : "sc-bad") + '" style="font-family:Cairo,sans-serif;font-size:20px;font-weight:900">' + r.score + '</b><span style="display:block;font-size:11px;color:var(--muted);font-weight:700">القوة</span></div></div>';
+  }).join("");
+  $("testResult").innerHTML = html;
+});
+
+/* ================= Full description generator ================= */
+$("genDescBtn").addEventListener("click", function(){
+  if (!lastParsed){ toast("حلّل عنوان الأول من فوق"); return; }
+  var best = $("packTitle").textContent;
+  var kws = lastRows.slice(0, 10).map(function(r){ return r.phrase; });
+  var hook = lastParsed.hook || lastParsed.raw;
+  var txt = best + "\n\n" +
+    hook + " — " + lastParsed.cat.core + (lastTypeKey === "shorts" ? "" : " كامل") + " من البداية للنهاية، القصة كاملة من غير حذف.\n\n" +
+    "📌 في الفيديو ده:\n" + hook + "\n\n" +
+    "🔍 الناس بتدوّر على القصة دي بـ:\n" + kws.map(function(k){ return "• " + k; }).join("\n") + "\n\n" +
+    "🏷️ " + $("packHash").textContent + "\n\n" +
+    "👍 لو عجبك الفيديو متنساش اللايك والاشتراك في القناة وتفعيل الجرس 🔔 عشان يوصلك كل جديد.\n" +
+    "💬 اكتبلنا في التعليقات: إيه أكتر لحظة شدّتك في القصة؟";
+  var box = $("packFullDesc");
+  box.textContent = txt;
+  box.classList.remove("hidden");
+  $("descActions").classList.remove("hidden");
+  toast("اتولّد الوصف الكامل ✅");
+});
+
+/* ================= Saved packs ================= */
+var SAVED = [];
+$("savePackBtn").addEventListener("click", function(){
+  if (!lastParsed){ toast("حلّل عنوان الأول من فوق"); return; }
+  SAVED.unshift({
+    id: Date.now(), when: new Date().toLocaleString("ar-EG"),
+    title: lastParsed.raw, bestTitle: $("packTitle").textContent,
+    rows: lastRows, descKw: $("packDesc").textContent,
+    tags: $("packTags").textContent, hash: $("packHash").textContent,
+    fullDesc: $("packFullDesc").classList.contains("hidden") ? "" : $("packFullDesc").textContent
+  });
+  renderSaved();
+  toast("اتحفظت الباقة في القوائم ✅");
+  document.getElementById("savedSection").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+function renderSaved(){
+  var box = $("savedList");
+  if (!SAVED.length){ box.innerHTML = '<p class="note" style="margin:0">مفيش قوائم محفوظة لسه — حلّل أي عنوان واحفظ باقته من قسم «باقة النشر».</p>'; return; }
+  box.innerHTML = SAVED.map(function(s, i){
+    return '<div class="saved-row"><div class="st"><b>' + esc(s.title) + '</b><span>' + esc(s.when) + ' — ' + (s.rows ? s.rows.length : 0) + ' كلمة مفتاحية</span></div>' +
+      '<button type="button" class="btn btn-ghost" data-load="' + i + '">عرض الباقة</button>' +
+      '<button type="button" class="btn btn-ghost" data-del="' + i + '">حذف</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-load]").forEach(function(b){ b.addEventListener("click", function(){ loadSaved(parseInt(this.getAttribute("data-load"), 10)); }); });
+  box.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click", function(){ SAVED.splice(parseInt(this.getAttribute("data-del"), 10), 1); renderSaved(); toast("اتحذفت القائمة"); }); });
+}
+function loadSaved(i){
+  var s = SAVED[i]; if (!s) return;
+  lastRows = s.rows || [];
+  lastParsed = parseTitle(s.title, lastCatKey);
+  $("titleInput").value = s.title;
+  $("kwSection").classList.remove("hidden");
+  renderKeywords();
+  $("packTitle").textContent = s.bestTitle;
+  $("packDesc").textContent = s.descKw;
+  $("packTags").textContent = s.tags;
+  $("tagCount").textContent = "— " + s.tags.length + " / 500 حرف (حد يوتيوب)";
+  $("packHash").textContent = s.hash;
+  if (s.fullDesc){ $("packFullDesc").textContent = s.fullDesc; $("packFullDesc").classList.remove("hidden"); $("descActions").classList.remove("hidden"); }
+  $("packSection").classList.remove("hidden");
+  $("packSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  toast("اتعرضت الباقة المحفوظة ✅");
+}
+$("exportSaved").addEventListener("click", function(){
+  if (!SAVED.length){ toast("مفيش قوائم محفوظة للتصدير"); return; }
+  var blob = new Blob([JSON.stringify(SAVED, null, 1)], { type: "application/json;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "keyword-packs.json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("اتصدّرت القوائم ✅");
+});
+$("importSaved").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try {
+      var arr = JSON.parse(rd.result);
+      if (!Array.isArray(arr)) throw new Error("bad");
+      var ok = arr.filter(function(s){ return s && s.title && Array.isArray(s.rows); });
+      SAVED = ok.concat(SAVED);
+      renderSaved();
+      toast("اتستوردت " + ok.length + " قائمة ✅");
+    } catch(e){ toast("الملف مش صالح — لازم يكون ملف JSON مصدّر من الأداة"); }
+  };
+  rd.readAsText(f);
+  this.value = "";
+});
+
+/* ================= Viral AI Videos ================= */
+var VIRAL = [
+  { lang:"en", fmt:"AI Baby / Animal Podcast", hot:"الأعلى انتشارًا", title:"Baby Elephant Starts a Podcast and Roasts the Whole Zoo — Viral AI Video", hook:"حيوان كيوت بيتكلم بثقة قدام مايك — أول جملة لازم تكون فضيحة أو سر.", why:"صيغة البودكاست الحيواني من أسرع صيغ الـ Shorts والفيديوهات القصيرة نموًا بالإنجليزي: وشوش معبّرة + حوار ساخر + حلقات متسلسلة.", cat:"ai_en" },
+  { lang:"en", fmt:"AI What If / Simulation", hot:"بحث مرتفع", title:"What If the Ocean Disappeared in 24 Hours? AI Simulation — Terrifying Result", hook:"ابدأ بالنتيجة المرعبة في أول ثانيتين، وبعدين ارجع للمحاكاة من الأول.", why:"عناوين «What If» عليها بحث ثابت بالإنجليزي، والمحاكاة البصرية بالـ AI بتخلي المشاهد يكمل للنهاية عشان يشوف التطور.", cat:"ai_en" },
+  { lang:"en", fmt:"AI Food ASMR / Cutting", hot:"مشاهدات ضخمة", title:"Cutting a Glass Fruit That Should Not Exist — AI ASMR So Satisfying", hook:"صوت القطع والنسيج الغريب هو البطل — من غير كلام في أول 5 ثواني.", why:"فيديوهات القطع والـ ASMR المصنوعة بالـ AI بتجيب إعادة مشاهدة عالية جدًا لأن الإحساس البصري مستحيل يتصور بجد.", cat:"ai_en" },
+  { lang:"en", fmt:"AI Animal Rescue Story", hot:"تعليقات كثيفة", title:"Nobody Wanted This Tiny Kitten — Until AI Showed Her Incredible Transformation", hook:"قبل / بعد واضح في الصورة المصغرة، والقصة كلها قوس تحول واحد.", why:"قصص إنقاذ وتحول الحيوانات بتولّع التعليقات والمشاركات بالإنجليزي، والتحول البصري هو أقوى ما يميز الـ AI هنا.", cat:"ai_en" },
+  { lang:"en", fmt:"AI History / Evolution", hot:"سلسلة قابلة للتكرار", title:"Evolution of a Human From 3000 BC to 3000 AD in 60 Seconds — AI Generated", hook:"كل 3 ثواني حقبة جديدة — الإيقاع السريع هو اللي بيخلي الناس تعيد الفيديو.", why:"سلاسل التطور والخط الزمني قابلة للنسخ على أي موضوع (مدن، أزياء، أسلحة) وبتتبني كسلسلة قناة كاملة.", cat:"ai_en" },
+  { lang:"en", fmt:"AI Horror / Creepy", hot:"احتفاظ عالٍ", title:"I Asked AI to Show a Place Humans Should Never See — It Kept Getting Worse", hook:"تصعيد مستمر: كل مشهد أغرب من اللي قبله، والنهاية مفتوحة على جزء تاني.", why:"الرعب بالـ AI بيكسب بالاحتفاظ: الغرابة البصرية بتخلي المشاهد مستني المشهد الجاي لآخر ثانية.", cat:"ai_en" },
+  { lang:"ar", fmt:"حيوانات بتتكلم — بودكاست", hot:"الأعلى انتشارًا", title:"قطة صغيرة بتتكلم وبتعمل بودكاست وبتفضح صاحبها قدام الملايين | فيديو ذكاء اصطناعي", hook:"أول جملة من القطة لازم تكون فضيحة مضحكة — الحوار المصري الخفيف هو سر الانتشار.", why:"نفس صيغة البودكاست الحيواني العالمية بس بلهجة مصرية: بتتشارك بسرعة وبتتعمل حلقات متسلسلة بنفس الشخصية.", cat:"ai_ar" },
+  { lang:"ar", fmt:"ماذا لو؟ — محاكاة AI", hot:"بحث مرتفع", title:"إيه اللي هيحصل لو المحيط اختفى في 24 ساعة؟ محاكاة ذكاء اصطناعي مرعبة | فيديو AI", hook:"النتيجة المرعبة الأول، وبعدين المحاكاة خطوة بخطوة لحد الكارثة الأخيرة.", why:"«ماذا لو» من أكتر صيغ البحث العربي ثباتًا، والمحاكاة البصرية بالـ AI بتدي سبب يكمل الفيديو الطويل كله.", cat:"ai_ar" },
+  { lang:"ar", fmt:"أكل ASMR بالـ AI", hot:"مشاهدات ضخمة", title:"بقطع فاكهة من إزاز مستحيل تكون حقيقية — فيديو ذكاء اصطناعي ASMR يجنن", hook:"من غير كلام أول 5 ثواني — صوت القطع والمنظر الغريب بس.", why:"فيديوهات الـ ASMR والقطع بالعربي بتجيب إعادة مشاهدة ومشاركات عالية، وتصلح شورتس وفيديوهات طويلة بنفس المادة.", cat:"ai_ar" },
+  { lang:"ar", fmt:"قصة إنقاذ وتحول", hot:"تعليقات كثيفة", title:"محدش كان عايز القطة الصغيرة دي — لحد ما شافوا تحولها المذهل | قصة ذكاء اصطناعي", hook:"صورة قبل/بعد في المصغرة، وذروة التحول محفوظة لآخر الفيديو.", why:"قصص التحول العاطفية بتولّع التعليقات بالعربي، والـ AI بيخلي التحول البصري سلس ومبهر من غير تصوير حقيقي.", cat:"ai_ar" },
+  { lang:"ar", fmt:"تاريخ وتطور بالـ AI", hot:"سلسلة قابلة للتكرار", title:"تطور الإنسان من سنة 3000 قبل الميلاد لحد 3000 بعد الميلاد في 60 ثانية | ذكاء اصطناعي", hook:"حقبة جديدة كل 3 ثواني — متوقفش الإيقاع أبدًا.", why:"سلاسل التطور بتتبني عليها قناة كاملة: كل فيديو موضوع جديد بنفس القالب اللي نجح.", cat:"ai_ar" },
+  { lang:"ar", fmt:"رعب وغموض AI", hot:"احتفاظ عالٍ", title:"طلبت من الذكاء الاصطناعي يوريني مكان محدش المفروض يشوفه — وكل مرة بيبقى أرعب | فيديو AI", hook:"تصعيد من غير توقف ونهاية مفتوحة — الجزء التاني يتباع من أول تعليق.", why:"الغرابة البصرية للـ AI هي وقود الرعب: المشاهد بيكمل عشان يعرف المشهد الجاي هيبقى إيه.", cat:"ai_ar" }
+];
+function renderViral(filter){
+  var list = VIRAL.filter(function(v){ return filter === "all" || v.lang === filter; });
+  $("viralGrid").innerHTML = list.map(function(v, i){
+    var idx = VIRAL.indexOf(v);
+    return '<article class="panel viral-card">' +
+      '<div class="vmeta"><span class="vbadge hot">🔥 ' + esc(v.hot) + '</span><span class="vbadge lang">' + (v.lang === "en" ? "🌍 English" : "🇪🇬 عربي") + '</span><span class="vbadge fmt">' + esc(v.fmt) + '</span></div>' +
+      '<h3>' + esc(v.fmt) + '</h3>' +
+      '<div class="vtitle ' + v.lang + '">' + esc(v.title) + '</div>' +
+      '<p><b style="color:var(--ink)">الهوك:</b> ' + esc(v.hook) + '</p>' +
+      '<p>' + esc(v.why) + '</p>' +
+      '<div class="vactions"><button type="button" class="btn btn-main" style="min-height:44px;padding:9px 20px;font-size:14.5px" data-vuse="' + idx + '">حلّل العنوان 🔍</button>' +
+      '<button type="button" class="btn btn-ghost" data-vcopy="' + idx + '">نسخ العنوان</button></div></article>';
+  }).join("");
+  $("viralGrid").querySelectorAll("[data-vuse]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = VIRAL[parseInt(this.getAttribute("data-vuse"), 10)];
+      $("titleInput").value = v.title;
+      $("catSel").value = v.cat;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(analyze, 450);
+    });
+  });
+  $("viralGrid").querySelectorAll("[data-vcopy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = VIRAL[parseInt(this.getAttribute("data-vcopy"), 10)];
+      copyText(v.title, this);
+    });
+  });
+}
+document.querySelectorAll("[data-vfilter]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-vfilter]").forEach(function(x){ x.classList.remove("on"); });
+    this.classList.add("on");
+    renderViral(this.getAttribute("data-vfilter"));
+  });
+});
+renderViral("all");
+
+/* ================= Trend radar ================= */
+var trendRunning = false;
+function buildTrend(){
+  if (trendRunning) return;
+  trendRunning = true;
+  var cat = CATS[lastCatKey];
+  var allV = Object.keys(ANALYZED).reduce(function(acc, id){ return acc.concat(ANALYZED[id].videos); }, []);
+  var chTopics = computeWinWords(allV).slice(0, 8);
+  var themes = lastCatKey === "ai_en" ? ["viral", "podcast", "asmr", "what if", "animal", "horror", "evolution", "transformation"]
+    : lastCatKey === "ai_ar" ? ["فيروسي", "حيوانات تتكلم", "asmr", "ماذا لو", "رعب", "تحول", "بودكاست", "تطور"]
+    : ["نظام", "رجوع بالزمن", "الأقوى", "لفل", "وحوش", "أكاديمية", "انتقام", "سحر"];
+  var scores = {}, anyLive = false, pending = themes.length;
+  themes.forEach(function(th){
+    fetchSuggest(cat.core + " " + th).then(function(list){
+      if (list && list.length){
+        anyLive = true;
+        var s = 0;
+        list.forEach(function(sug, idx){ if (sug.indexOf(th) > -1) s += (12 - idx); });
+        scores[th] = Math.max(s, Math.round(list.length / 2));
+      }
+      if (--pending === 0) done();
+    });
+  });
+  function done(){
+    trendRunning = false;
+    var left;
+    if (anyLive){
+      var arr = Object.keys(scores).map(function(k){ return { t: cat.core + " " + k, v: scores[k] }; }).sort(function(a,b){ return b.v - a.v; });
+      var max = arr.length ? arr[0].v : 1;
+      left = '<h3>🔥 من بحث يوتيوب المباشر — إشارة طلب الموضوع</h3>' + arr.map(function(o){
+        return '<div class="topic-row"><span class="tn">' + esc(o.t) + '</span><span class="bar"><i class="hi" style="width:' + Math.round(o.v / max * 100) + '%"></i></span><span class="tv">' + Math.round(o.v / max * 100) + '</span></div>';
+      }).join("");
+    } else {
+      left = '<h3>🔥 من بحث يوتيوب المباشر</h3><p class="note" style="margin:0">تعذّر جلب إشارات البحث المباشرة دلوقتي — جرّب «تحديث الرادار» وانت متصل. العمود التاني شغال من بيانات القنوات.</p>';
+    }
+    var right = '<h3>📺 كلمات صاعدة في القنوات المحلّلة (مرجّحة بالمشاهدات)</h3>' + (chTopics.length ? chTopics.map(function(o){
+      return '<div class="topic-row"><span class="tn">' + esc(o.w) + '</span><span class="tv" style="width:auto">' + fmtViews(o.avg) + ' متوسط مشاهدة</span></div>';
+    }).join("") : '<p class="note" style="margin:0">حلّل قناة الأول عشان العمود ده يشتغل.</p>');
+    $("trendBody").innerHTML = '<div class="trend-grid"><div>' + left + '</div><div>' + right + '</div></div>' +
+      '<p class="note">الرادار بيتحدّث كل ما تدوس «تحديث الرادار» أو تحلّل قناة جديدة — إشارات البحث من إكمال يوتيوب التلقائي وقت التحديث، وكلمات القنوات من أحدث فيديوهاتها المحلّلة.</p>';
+  }
+}
+$("trendBtn").addEventListener("click", buildTrend);
+setTimeout(buildTrend, 1200);
+
+/* auto-run with the prefilled example */
+window.addEventListener("load", function(){ setTimeout(analyze, 350); });
+</script>
+  </body>
+</html>
